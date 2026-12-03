@@ -41,7 +41,7 @@ destino.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', encod
 print(f'{destino} ({len(dados["experiencia"])} experiências, {len(dados["publicacoes"])} publicações)')
 
 # PDFs que o botão "Baixar PDF" oferece (os PDFs trazem o telefone; decisão do Ricardo em 2026-11-01).
-PDFS = {'curriculo-ricardo-silveira-lateral-pt.pdf': 'curriculo-ricardo-silveira.pdf',
+PDFS = {'curriculo-ricardo-rodrigues-lateral-ptbr.pdf': 'curriculo-ricardo-silveira.pdf',
         'resume-ricardo-silveira-lateral-en.pdf': 'resume-ricardo-silveira.pdf'}
 saida = origem.parent.parent / 'saida'
 pasta = destino.parent.parent.parent / 'public' / 'cv'

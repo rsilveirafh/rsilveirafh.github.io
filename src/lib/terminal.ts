@@ -109,7 +109,7 @@ export function iniciarTerminal(navegar: Navegar) {
         pt ? '15 artigos revisados por pares + 1 aceito · 2 cartas na <span class="hi">Science</span>' : '15 peer-reviewed papers + 1 accepted · 2 letters in <span class="hi">Science</span>', nota());
     } else if (v === 'cv') {
       const pdf = dados.cvPdf[st.lang];
-      print(`2024–${pt ? 'hoje' : 'now '}  Seteg · ${pt ? 'Inovação, PO e Tech Lead' : 'Innovation, PO and Tech Lead'}`,
+      print(`2024–2026  Seteg · ${pt ? 'Inovação, PO e Tech Lead' : 'Innovation, PO and Tech Lead'}`,
         `2023–2025  Elementus · ${pt ? 'monitoramento de tartarugas marinhas' : 'sea turtle monitoring'}`,
         `2020–2024  Conciso TI · ${pt ? 'cientista de dados' : 'data scientist'}`,
         `2011–2024  ${pt ? 'consultor ambiental e estatístico' : 'environmental and statistical consultant'}`,

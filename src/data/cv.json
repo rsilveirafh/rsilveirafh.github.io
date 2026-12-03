@@ -40,7 +40,7 @@
     "en": "Fortaleza, Brazil (remote)"
    },
    "inicio": "2024-11",
-   "fim": null,
+   "fim": "2026-11",
    "cargos": [
     {
      "titulo": {
@@ -48,7 +48,7 @@
       "en": "Innovation Analyst II"
      },
      "inicio": "2025-06",
-     "fim": null
+     "fim": "2026-11"
     },
     {
      "titulo": {
@@ -142,8 +142,8 @@
    "itens": [
     {
      "curto": true,
-     "pt": "Idealizei, construí e mantive o **Nubus**, chatbot de atendimento da empresa na plataforma Blip: **3 a 6 mil usuários únicos por mês** (pico de 10 mil) e avaliação sempre acima de 4,5 de 5 (em geral **4,7 a 4,8**). Fui o ponto focal com a Blip e automatizei os **relatórios mensais de uso** em R (ggplot2, R Markdown).",
-     "en": "Conceived, built and ran **Nubus**, the company's customer service chatbot on the Blip platform: **3,000 to 6,000 unique users a month** (peak of 10,000) and a rating always above 4.5 out of 5 (usually **4.7 to 4.8**). I was the point of contact with Blip and automated the **monthly usage reports** in R (ggplot2, R Markdown)."
+     "pt": "Idealizei, construí e mantive o **Nubus**, chatbot de atendimento da empresa na plataforma Blip, com scripts em JavaScript e requisições HTTP nos fluxos: **3 a 6 mil usuários únicos por mês** (pico de 10 mil) e avaliação sempre acima de 4,5 de 5 (em geral **4,7 a 4,8**). Fui o ponto focal com a Blip e automatizei os **relatórios mensais de uso** em R (ggplot2, R Markdown).",
+     "en": "Conceived, built and ran **Nubus**, the company's customer service chatbot on the Blip platform, with JavaScript scripts and HTTP requests in its flows: **3,000 to 6,000 unique users a month** (peak of 10,000) and a rating always above 4.5 out of 5 (usually **4.7 to 4.8**). I was the point of contact with Blip and automated the **monthly usage reports** in R (ggplot2, R Markdown)."
     },
     {
      "curto": true,
