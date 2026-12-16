@@ -114,6 +114,16 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
 
       <Vagalumes />
 
+      {/* bilhete de escritório acima do interruptor: convida a apagar a luz; depois da primeira vez, agradece */}
+      <div class="bilhete" aria-hidden="true">
+        <i class="fita"></i>
+        {lang === 'pt'
+          ? <p>Favor<br />apagar<br />a luz<br />ao sair</p>
+          : <p>Please<br />turn off<br />the light<br />on exit</p>}
+        <em>{lang === 'pt' ? 'obrigado :)' : 'thanks :)'}</em>
+        <b>↓</b>
+      </div>
+
       <button class="interruptor" id="interruptor" type="button" aria-pressed="true"
         aria-label={lang === 'pt' ? 'Luz da sala' : 'Room light'} title={lang === 'pt' ? 'Luz da sala' : 'Room light'}
         transition:persist="interruptor">
@@ -131,11 +141,15 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
       const w = window as unknown as { __sala?: Sala };
       const sala: Sala = w.__sala ?? (w.__sala = { luz: true, telas: true, intro: false });
       const raiz = document.documentElement;
+      // a pessoa já apagou a luz alguma vez? o bilhete passa a agradecer
+      let testada = false;
+      try { testada = localStorage.getItem('luz-testada') === '1'; } catch (e) {}
 
       function aplicar() {
         raiz.classList.toggle('apagado', !sala.luz);
         raiz.classList.toggle('desligado', !sala.telas);
         document.getElementById('interruptor')?.setAttribute('aria-pressed', String(sala.luz));
+        raiz.classList.toggle('luz-testada', testada);
       }
 
       function acender() {
@@ -164,7 +178,11 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
 
       document.addEventListener('click', (e) => {
         if (!(e.target as Element).closest?.('#interruptor')) return;
-        if (sala.luz) { sala.luz = false; aplicar(); } else acender();
+        if (sala.luz) {
+          sala.luz = false;
+          if (!testada) { testada = true; try { localStorage.setItem('luz-testada', '1'); } catch (e) {} }
+          aplicar();
+        } else acender();
       });
       // a navegação do Astro troca os atributos do <html>: devolve o estado da sala
       document.addEventListener('astro:after-swap', aplicar);

@@ -396,6 +396,21 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
   background: #FF9A3D; opacity: calc(.25 + var(--escuro) * .75);
   box-shadow: 0 0 calc(2px + var(--escuro) * 8px) rgba(255, 154, 61, .9);
 }
+/* bilhete amarelo colado com fita acima do interruptor, escrito com caneta de ponta grossa */
+.bilhete {
+  position: absolute; right: 9px; top: calc(46% - 124px); z-index: 5; width: 62px; padding: 9px 6px 7px;
+  background: linear-gradient(170deg, #FFF3A6, #F6E27A 70%, #EBD264);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .25), 0 10px 14px -8px rgba(0, 0, 0, .6), inset 0 -10px 12px -10px rgba(120, 90, 0, .25);
+  transform: rotate(-4deg); text-align: center; color: #1F3A8A;
+  filter: brightness(calc(1 - var(--escuro) * .8));
+  pointer-events: none;
+}
+.bilhete .fita { position: absolute; left: 50%; top: -6px; width: 30px; height: 11px; margin-left: -15px; transform: rotate(3deg); background: rgba(255, 255, 255, .45); box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
+.bilhete p { margin: 0; font: 800 10px/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.bilhete em { display: none; margin-top: 4px; font: italic 600 9px/1 var(--display); color: #B3261E; transform: rotate(-6deg); }
+/* o agradecimento só aparece depois que a pessoa apagou a luz alguma vez */
+html.luz-testada .bilhete em { display: block; }
+.bilhete b { display: block; font: 700 12px/1 var(--display); margin-top: 2px; }
 .interruptor:focus-visible { outline: 2px solid #FFB566; outline-offset: 3px; }
 
 @media (max-width: 820px) {
@@ -403,7 +418,7 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
   .desk { display: block; height: auto; min-height: 100%; padding: 0; }
   .monitor--doc .bezel { background: none; padding: 0; border-radius: 0; box-shadow: none; }
   .stand { display: none; }
-  .interruptor, .sala-escuro, .mesa, .atras, .vagalumes, .caneca, .bezel::before, .bezel::after, .screen::before { display: none; }
+  .interruptor, .bilhete, .sala-escuro, .mesa, .atras, .vagalumes, .caneca, .bezel::before, .bezel::after, .screen::before { display: none; }
   .desk { transform: none; z-index: auto; }
   .monitor { z-index: auto; }
   .screen { border-radius: 0; height: auto; overflow: visible; }
