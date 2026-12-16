@@ -51,7 +51,8 @@ img { max-width: 100%; }
   height: 100%; max-width: 1680px; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.7fr); --vao: clamp(16px, 2.4vw, 40px); gap: var(--vao);
   padding-block: var(--topo) var(--mesa);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  --margem-esq: 96px;  /* margem esquerda com espaço para o vasinho de trevos */
+  padding-left: max(var(--margem-esq), env(safe-area-inset-left, 0px));
   /* margem direita larga: cabem o interruptor e, à direita dele, o bilhete */
   --margem-dir: 140px;
   padding-right: max(var(--margem-dir), env(safe-area-inset-right, 0px));
@@ -287,6 +288,14 @@ html:not(.apagado) .vagalumes i, html:not(.apagado) .vagalumes i::after { animat
 /* relógio no meio do caminho entre a prancha da Jacquemontia (termina a 75% do monitor da esquerda,
    que tem .75/1.7 da largura deste) e o quadro do Caetano (começa a 9% deste monitor) */
 .relogio { position: absolute; left: calc((9% - var(--vao) - 25% * .75 / 1.7) / 2 - var(--topo) * .45); top: calc(var(--topo) * -1 + 10px); width: calc(var(--topo) * .9); filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .55)); }
+/* vasinho de trevos pendurado na parede, à esquerda, um pouco abaixo da altura do interruptor;
+   balança devagar no gancho e passa um pouco por trás do monitor */
+.vaso-trevo {
+  position: absolute; left: calc(var(--margem-esq) * -1 + 6px); top: 262px; width: 104px;
+  transform-origin: 50% 3%; animation: pendulo 6s ease-in-out infinite alternate; will-change: transform;
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .5));
+}
+@keyframes pendulo { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 .relogio .numero { font: 600 9px Georgia, serif; fill: #2B2F2D; }
 .relogio .ponteiro { transform-box: view-box; transform-origin: 50px 50px; }
 .relogio { will-change: transform; }  /* camada própria: o ponteiro anda a cada segundo sem redesenhar a parede */
@@ -429,7 +438,8 @@ html.luz-testada .bilhete em { display: block; }
 .bilhete b::before { content: "←"; }
 /* em telas mais estreitas não sobra margem ao lado do interruptor: o bilhete vai para baixo dele */
 @media (max-width: 1400px) {
-  .desk { --margem-dir: 76px; }
+  .desk { --margem-dir: 76px; --margem-esq: 16px; }
+  .vaso-trevo { display: none; }
   .interruptor { right: 18px; }
   .bilhete { right: 9px; top: calc(var(--topo) + 362px); }
   .bilhete b::before { content: "↑"; }
