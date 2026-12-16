@@ -279,7 +279,7 @@ html:not(.apagado) .vagalumes i, html:not(.apagado) .vagalumes i::after { animat
 .relogio .ponteiro { transform-box: view-box; transform-origin: 50px 50px; }
 .relogio { will-change: transform; }  /* camada própria: o ponteiro anda a cada segundo sem redesenhar a parede */
 
-.luminaria { position: absolute; left: 40%; top: calc(var(--topo) * -1); width: 120px; margin-left: -60px; }
+.luminaria { position: absolute; left: 37%; top: calc(var(--topo) * -1); width: 120px; margin-left: -60px; }
 .luminaria .fio { display: block; width: 2px; height: calc(var(--topo) * .22); margin: 0 auto; background: #121614; }
 .cupula { display: block; width: 120px; height: 60px; position: relative; z-index: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
 .luminaria .cone b {
@@ -306,8 +306,8 @@ html.apagado .luminaria .cone b { animation-play-state: paused; }
 .mao-francesa { position: absolute; top: 14px; width: 6px; height: 34px; background: linear-gradient(90deg, #2A2A2A, #4A4A4A); box-shadow: 0 6px 8px rgba(0, 0, 0, .5); }
 .mao-francesa::after { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 5px; background: #3A3A3A; }
 .m1 { left: 12%; } .m2 { right: 30%; }
-.objetos { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: flex-end; gap: 22px; padding-right: 32px; z-index: 1; }
-.livros { display: flex; align-items: flex-end; gap: 1px; margin-right: auto; padding-left: 20px; }
+.objetos { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: flex-end; gap: 22px; padding-right: 20px; z-index: 1; }
+.livros { display: flex; align-items: flex-end; gap: 1px; margin-right: auto; padding-left: 44px; }
 /* lombada: o título desce de cima para baixo; a parte de baixo fica escondida atrás do monitor */
 .livro {
   display: flex; flex-direction: row; align-items: center; gap: 6px; overflow: hidden; flex: none;
@@ -321,7 +321,8 @@ html.apagado .luminaria .cone b { animation-play-state: paused; }
 .livro small { font-size: 8px; opacity: .8; }
 .livro small.topo { text-transform: uppercase; letter-spacing: .08em; }
 .livro .marca { display: block; width: 100%; height: 6px; flex: none; }
-.jiboia { position: relative; width: 170px; height: 391px; margin-bottom: -258px; flex: none; }
+/* a copa avança sobre o fim dos livros (margem negativa à esquerda); o fundo do vaso (y 157 de 460) pousa na tábua */
+.jiboia { position: relative; width: 210px; height: 483px; margin: 0 0 -318px -56px; flex: none; }
 .jiboia svg { position: absolute; inset: 0; }
 .jiboia .ramas { transform-origin: 50% 27%; animation: balanca 7s ease-in-out infinite alternate; will-change: transform; }
 @keyframes balanca { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }

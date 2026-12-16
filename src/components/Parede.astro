@@ -67,19 +67,25 @@ const poeira = Array.from({ length: 16 }, () => {
 
 let vaso = '', ramas = '', copa = '';
 if (lado === 'dir') {
-  // copa: folhas saindo do vaso para cima e para os lados
-  for (let i = 0; i < 13; i++) {
-    const giro = sorteia(115, 245);
-    const r = sorteia(4, 26);
+  // copa cheia: folhas saindo do vaso para cima e para os lados, as de fora maiores
+  for (let i = 0; i < 26; i++) {
+    const giro = sorteia(105, 255);
+    const r = sorteia(6, 44);
     const a = ((giro - 90) * Math.PI) / 180;
-    copa += folha(100 + Math.cos(a) * r * .9, 112 + Math.sin(a) * r * .6 - 6, giro, sorteia(.95, 1.35));
+    copa += folha(100 + Math.cos(a) * r * .95, 94 + Math.sin(a) * r * .7 - 4, giro, sorteia(1.1, 1.55) + r / 120);
   }
-  vaso = `<path d="M70 112 L130 112 L124 150 Q123 156 117 156 L83 156 Q77 156 76 150 Z" fill="#B5643B"/>
-    <path d="M84 116 L88 154" stroke="rgba(255,255,255,.18)" stroke-width="5"/>
-    <path d="M66 104 L134 104 L134 116 L66 116 Z" fill="#C8744A"/>
-    <path d="M66 104 L134 104 L134 107 L66 107 Z" fill="#E09A70"/>`;
+  // vaso de barro maior, com borda larga
+  vaso = `<path d="M57 100 L143 100 L134 150 Q133 157 125 157 L75 157 Q67 157 66 150 Z" fill="#B5643B"/>
+    <path d="M74 104 L79 154" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
+    <path d="M128 104 L123 154" stroke="rgba(0,0,0,.14)" stroke-width="8"/>
+    <path d="M51 84 L149 84 L149 101 L51 101 Z" fill="#C8744A"/>
+    <path d="M51 84 L149 84 L149 88 L51 88 Z" fill="#E09A70"/>
+    <path d="M51 99 L149 99 L149 101 L51 101 Z" fill="rgba(0,0,0,.18)"/>`;
   // ramas por cima da borda do vaso, descendo por fora dele e da prateleira
-  ramas = [rama(66, 108, 240, -.5), rama(74, 106, 330, .3), rama(127, 106, 300, .9), rama(135, 108, 210, .6)].join('');
+  ramas = [
+    rama(53, 90, 230, -.6), rama(60, 88, 340, -.2), rama(76, 92, 290, .2),
+    rama(124, 92, 360, .6), rama(140, 88, 300, .9), rama(147, 90, 220, .7),
+  ].join('');
 }
 ---
 
