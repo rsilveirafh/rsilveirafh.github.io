@@ -4,6 +4,8 @@
 :root {
   --desk: #0C1211;
   --mesa: 26px;
+  /* faixa de parede que aparece acima dos monitores */
+  --topo: clamp(72px, 15vh, 150px);
   --bezel: #B4BBB7;
   --screen: #E8F0EA;
   --ink: #15201C;
@@ -48,10 +50,12 @@ img { max-width: 100%; }
 .desk {
   height: 100%; max-width: 1680px; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.7fr); gap: clamp(16px, 2.4vw, 40px);
-  padding-block: clamp(12px, 2.6vh, 28px) var(--mesa);
+  padding-block: var(--topo) var(--mesa);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(76px, env(safe-area-inset-right, 0px));
-  position: relative;
+  position: relative; z-index: 3;
+  /* parallax: os monitores andam um pouco com o mouse, a parede anda para o outro lado */
+  transform: translate(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px));
 }
 .monitor { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; z-index: 2; }
 .bezel {
@@ -224,6 +228,60 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .chip:hover { border-color: var(--term-link); }
 
 
+
+/* ---------- parede: luminária, quadros, prateleira, relógio, caneca e vaga-lumes ---------- */
+.parede { position: fixed; inset: 0; z-index: 0; pointer-events: none; transform: translate(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -5px)); }
+.parede-in { position: relative; height: 100%; max-width: 1680px; margin: 0 auto; }
+.vagalumes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; transform: translate(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -3px)); }
+
+.luminaria { position: absolute; left: 47%; top: 0; width: 110px; margin-left: -55px; }
+.luminaria .fio { display: block; width: 2px; height: calc(var(--topo) * .2); margin: 0 auto; background: #121614; }
+.cupula { display: block; width: 110px; height: 55px; position: relative; z-index: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
+.cupula .lampada { fill: #FFEFC8; fill-opacity: calc(.15 + (1 - var(--escuro)) * .85); filter: drop-shadow(0 0 calc((1 - var(--escuro)) * 10px) rgba(255, 196, 110, .95)); }
+.luminaria .cone {
+  position: absolute; left: 50%; top: calc(var(--topo) * .2 + 50px); width: 620px; margin-left: -310px; height: 100vh;
+  clip-path: polygon(46.3% 0, 53.7% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 214, 150, .2), rgba(255, 214, 150, .06) 45%, transparent 80%);
+  opacity: calc(1 - var(--escuro));
+}
+
+.quadro { position: absolute; margin: 0; box-shadow: 0 12px 20px -8px rgba(0, 0, 0, .75), 0 2px 3px rgba(0, 0, 0, .4); }
+.quadro svg, .quadro img { display: block; width: 100%; height: auto; }
+.prancha { left: 4%; top: calc(var(--topo) * .12); width: calc(var(--topo) * .54); padding: 5px; background: linear-gradient(135deg, #6A4B36, #3B2A1E); border-radius: 2px; }
+.prancha .t-prancha { font: 600 5px Georgia, serif; letter-spacing: .18em; fill: #6E5E44; }
+.prancha .t-nome { font: italic 600 8.5px Georgia, serif; fill: #2E281D; }
+.prancha .t-familia { font: 4.6px Georgia, serif; fill: #6E5E44; letter-spacing: .04em; }
+.mapa { left: 17%; top: calc(var(--topo) * .16); width: calc(var(--topo) * .84); padding: 8px 8px 5px; background: #F3F0E8; border: 4px solid #1F2526; }
+.mapa figcaption { font: 500 6px var(--mono); color: #6A6F6B; text-align: center; letter-spacing: .08em; margin-top: 3px; }
+
+.prateleira { position: absolute; right: 9%; top: calc(var(--topo) - 78px); width: 196px; height: 78px; display: flex; align-items: flex-end; gap: 14px; padding: 0 12px 12px; }
+.prateleira .tabua { position: absolute; left: 0; right: 0; bottom: 4px; height: 8px; border-radius: 1px; background: linear-gradient(180deg, #7A5A42, #4E3828); box-shadow: 0 9px 12px -5px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 230, 200, .25); }
+.livros { display: flex; align-items: flex-end; gap: 1.5px; }
+.livros i { display: block; width: var(--w); height: var(--h); border-radius: 2px 2px 1px 1px; background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 28%, rgba(255, 255, 255, .14) 48%, transparent 68%, rgba(0, 0, 0, .32)), var(--c); box-shadow: inset 0 7px 0 -5px rgba(255, 222, 160, .45), inset 0 -8px 0 -6px rgba(255, 222, 160, .35); }
+.livros .deitado { transform: rotate(-16deg); transform-origin: 0 100%; margin-left: 3px; }
+.terrario { width: 50px; }
+.terrario svg { display: block; width: 100%; }
+.folha { transform-box: fill-box; transform-origin: 50% 100%; animation: balanca 5.5s ease-in-out infinite alternate; }
+.folha-b { animation-duration: 6.8s; animation-delay: -2s; }
+.folha-c { animation-duration: 4.6s; animation-delay: -1s; }
+@keyframes balanca { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+.relogio { position: absolute; right: 12px; top: calc(var(--topo) * .2); width: 54px; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .55)); }
+.relogio svg { display: block; width: 100%; }
+.relogio .ponteiro { transform-box: view-box; transform-origin: 50px 50px; }
+
+.caneca { position: absolute; right: 24px; bottom: var(--mesa); width: 28px; height: 25px; filter: brightness(calc(1 - var(--escuro) * .85)); }
+.caneca b { position: absolute; inset: 0; border-radius: 2px 2px 6px 6px; background: linear-gradient(90deg, #A9441F, #DE7446 38%, #C4552A 70%, #96391A); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .25); }
+.caneca b::after { content: ""; position: absolute; right: -8px; top: 5px; width: 8px; height: 12px; border: 3px solid #A9441F; border-left: 0; border-radius: 0 7px 7px 0; }
+.caneca .vapor { position: absolute; bottom: 27px; left: 7px; width: 7px; height: 18px; border-left: 2px solid rgba(255, 255, 255, .4); border-radius: 50%; filter: blur(1.2px); opacity: 0; animation: vapor 3.6s ease-in-out infinite; }
+.caneca .vapor:nth-child(2) { left: 13px; animation-delay: -1.2s; }
+.caneca .vapor:nth-child(3) { left: 18px; animation-delay: -2.4s; }
+@keyframes vapor {
+  0% { opacity: 0; transform: translateY(4px) scaleY(.6); }
+  35% { opacity: .7; }
+  100% { opacity: 0; transform: translateY(-20px) scaleY(1.25) skewX(12deg); }
+}
+
 /* ---------- sala: luz, mesa e interruptor ---------- */
 /* --escuro vai de 0 (luz acesa) a 1 (apagada); registrado para poder animar a piscada */
 @property --escuro { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -285,7 +343,8 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
   .desk { display: block; height: auto; min-height: 100%; padding: 0; }
   .monitor--doc .bezel { background: none; padding: 0; border-radius: 0; box-shadow: none; }
   .stand { display: none; }
-  .interruptor, .sala-escuro, .mesa, .bezel::before, .bezel::after, .screen::before { display: none; }
+  .interruptor, .sala-escuro, .mesa, .parede, .vagalumes, .caneca, .bezel::before, .bezel::after, .screen::before { display: none; }
+  .desk { transform: none; z-index: auto; }
   .monitor { z-index: auto; }
   .screen { border-radius: 0; height: auto; overflow: visible; }
   .doc-top, .doc-body, .doc-status, .term-title, .term-out, .term-line, .term-chips {

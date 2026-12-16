@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import Terminal from '../components/Terminal.astro';
+import Parede from '../components/Parede.astro';
 import { ARQUIVOS, ROTAS, SECOES, UI, urlDe, type Lang, type Secao } from '../i18n';
 
 interface Props {
@@ -61,7 +62,9 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
     <ClientRouter />
   </head>
   <body>
+    <Parede />
     <div class="sala-escuro" aria-hidden="true" transition:persist="sala-escuro"></div>
+    <canvas class="vagalumes" aria-hidden="true" transition:persist="vagalumes"></canvas>
     <div class="desk">
       <Terminal />
 
@@ -91,6 +94,8 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
         <div class="stand" aria-hidden="true"><i></i><b></b></div>
       </section>
 
+      <div class="caneca" aria-hidden="true"><i class="vapor"></i><i class="vapor"></i><i class="vapor"></i><b></b></div>
+
       <button class="interruptor" id="interruptor" type="button" aria-pressed="true"
         aria-label={lang === 'pt' ? 'Luz da sala' : 'Room light'} title={lang === 'pt' ? 'Luz da sala' : 'Room light'}
         transition:persist="interruptor">
@@ -100,6 +105,9 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
     <div class="mesa" aria-hidden="true"></div>
 
     <script>
+      import { iniciarSala } from '../lib/sala';
+      iniciarSala();
+
       // Interruptor da sala: liga e desliga a luz; no começo da visita, acende sozinho e liga as telas.
       type Sala = { luz: boolean; telas: boolean; intro: boolean };
       const w = window as unknown as { __sala?: Sala };

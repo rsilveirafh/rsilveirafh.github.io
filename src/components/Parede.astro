@@ -1,0 +1,96 @@
+---
+// Parede do escritório, atrás dos monitores: luminária, quadros, prateleira e relógio.
+// Tudo decorativo (aria-hidden). Fica de pé entre as páginas (transition:persist).
+---
+
+<div class="parede" aria-hidden="true" transition:persist="parede">
+  <div class="parede-in">
+    <!-- luminária pendente: o cone de luz e a poeira dependem dela -->
+    <div class="luminaria">
+      <i class="fio"></i>
+      <svg class="cupula" viewBox="0 0 120 60">
+        <defs>
+          <linearGradient id="esmalte" x1="0" x2="1">
+            <stop offset="0" stop-color="#1F3B34" />
+            <stop offset=".45" stop-color="#3C6458" />
+            <stop offset="1" stop-color="#16302A" />
+          </linearGradient>
+        </defs>
+        <rect x="54" y="0" width="12" height="10" rx="2" fill="#2A2F2D" />
+        <path d="M60 8 C 30 10, 12 30, 6 52 L 114 52 C 108 30, 90 10, 60 8 Z" fill="url(#esmalte)" />
+        <path d="M6 52 L114 52 L112 56 L8 56 Z" fill="#0F201C" />
+        <ellipse class="lampada" cx="60" cy="56" rx="18" ry="6" />
+      </svg>
+      <i class="cone"></i>
+    </div>
+
+    <!-- prancha de herpetologia, no estilo das ilustrações científicas antigas -->
+    <figure class="quadro prancha">
+      <svg viewBox="0 0 120 160">
+        <rect width="120" height="160" fill="#EEE6D2" />
+        <rect x="7" y="7" width="106" height="146" fill="none" stroke="#8C7A5A" stroke-width=".8" />
+        <text x="60" y="20" text-anchor="middle" class="t-prancha">PL. III</text>
+        <!-- corpo: verde por cima, ventre claro, cauda afinando -->
+        <path d="M30 122 C 14 104, 30 86, 54 92 C 80 98, 98 80, 84 62 C 72 46, 46 54, 40 42 C 35 32, 48 26, 58 32"
+          fill="none" stroke="#4F7F3E" stroke-width="9" stroke-linecap="round" />
+        <path d="M30 122 C 14 104, 30 86, 54 92 C 80 98, 98 80, 84 62 C 72 46, 46 54, 40 42 C 35 32, 48 26, 58 32"
+          fill="none" stroke="#9CC07A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 2.6" opacity=".9" />
+        <path d="M30 122 C 36 130, 48 132, 58 128 C 66 125, 72 126, 76 130" fill="none" stroke="#4F7F3E" stroke-width="4" stroke-linecap="round" />
+        <path d="M58 128 C 66 125, 72 126, 76 130 C 79 133, 82 134, 85 133" fill="none" stroke="#4F7F3E" stroke-width="1.8" stroke-linecap="round" />
+        <ellipse cx="62" cy="33.5" rx="7.5" ry="5" fill="#4F7F3E" transform="rotate(24 62 33.5)" />
+        <circle cx="64.5" cy="32" r="1.3" fill="#1C1A14" />
+        <path d="M69 36 l5 1.6 m-5 -1.6 l4.6 3" stroke="#A33A2A" stroke-width=".7" />
+        <text x="60" y="146" text-anchor="middle" class="t-nome">Philodryas</text>
+        <text x="60" y="153" text-anchor="middle" class="t-familia">Serpentes, Dipsadidae</text>
+      </svg>
+    </figure>
+
+    <!-- o mapa do desmatamento, emoldurado com passe-partout -->
+    <figure class="quadro mapa">
+      <img src="/sala/mapa.jpg" alt="" width="330" height="255" loading="lazy" decoding="async" />
+      <figcaption>PRODES 2008–2026</figcaption>
+    </figure>
+
+    <!-- prateleira com livros e um terrário -->
+    <div class="prateleira">
+      <div class="livros">
+        <i style="--h: 46px; --w: 11px; --c: #8A3B2E"></i>
+        <i style="--h: 52px; --w: 14px; --c: #2F4B5C"></i>
+        <i style="--h: 42px; --w: 9px; --c: #C49A45"></i>
+        <i style="--h: 50px; --w: 12px; --c: #3D5E3A"></i>
+        <i style="--h: 44px; --w: 13px; --c: #6B4E7A"></i>
+        <i class="deitado" style="--h: 40px; --w: 10px; --c: #B65E2E"></i>
+      </div>
+      <div class="terrario">
+        <svg viewBox="0 0 60 70">
+          <path d="M8 18 Q8 8 18 8 L42 8 Q52 8 52 18 L52 60 Q52 66 46 66 L14 66 Q8 66 8 60 Z" fill="rgba(200,230,220,.14)" stroke="rgba(220,240,232,.55)" stroke-width="1.4" />
+          <rect x="14" y="3" width="32" height="6" rx="2" fill="#5A4636" />
+          <path d="M10 56 Q30 50 50 56 L50 62 Q50 64 46 64 L14 64 Q10 64 10 62 Z" fill="#4A3A2A" />
+          <g class="folha folha-a"><path d="M30 56 C 24 44, 16 38, 14 30 C 22 32, 28 40, 30 56 Z" fill="#5F9A55" /></g>
+          <g class="folha folha-b"><path d="M31 56 C 36 42, 44 36, 47 26 C 38 30, 33 40, 31 56 Z" fill="#78B266" /></g>
+          <g class="folha folha-c"><path d="M30 56 C 30 44, 28 36, 31 24 C 34 36, 33 44, 30 56 Z" fill="#4E8848" /></g>
+          <path d="M16 14 L22 12" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <i class="tabua"></i>
+    </div>
+
+    <!-- relógio de parede com a hora de quem visita -->
+    <div class="relogio">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="47" fill="#2B2F2D" />
+        <circle cx="50" cy="50" r="42" fill="#F2EEE4" />
+        <g stroke="#2B2F2D" stroke-linecap="round">
+          <line x1="50" y1="12" x2="50" y2="19" stroke-width="3" />
+          <line x1="88" y1="50" x2="81" y2="50" stroke-width="3" />
+          <line x1="50" y1="88" x2="50" y2="81" stroke-width="3" />
+          <line x1="12" y1="50" x2="19" y2="50" stroke-width="3" />
+        </g>
+        <g class="ponteiro horas"><line x1="50" y1="52" x2="50" y2="30" stroke="#1F2321" stroke-width="4" stroke-linecap="round" /></g>
+        <g class="ponteiro minutos"><line x1="50" y1="54" x2="50" y2="18" stroke="#1F2321" stroke-width="2.6" stroke-linecap="round" /></g>
+        <g class="ponteiro segundos"><line x1="50" y1="58" x2="50" y2="16" stroke="#C2481F" stroke-width="1.2" stroke-linecap="round" /></g>
+        <circle cx="50" cy="50" r="3" fill="#C2481F" />
+      </svg>
+    </div>
+  </div>
+</div>
