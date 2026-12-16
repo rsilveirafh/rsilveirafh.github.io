@@ -62,13 +62,13 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
     <ClientRouter />
   </head>
   <body>
-    <Parede />
     <div class="sala-escuro" aria-hidden="true" transition:persist="sala-escuro"></div>
     <canvas class="vagalumes" aria-hidden="true" transition:persist="vagalumes"></canvas>
     <div class="desk">
       <Terminal />
 
       <section class="monitor monitor--doc" aria-label={lang === 'pt' ? 'Portfólio' : 'Portfolio'}>
+        <Parede lado="dir" />
         <div class="bezel">
           <div class="screen doc">
             <header class="doc-top">
@@ -94,7 +94,23 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
         <div class="stand" aria-hidden="true"><i></i><b></b></div>
       </section>
 
-      <div class="caneca" aria-hidden="true"><i class="vapor"></i><i class="vapor"></i><i class="vapor"></i><b></b></div>
+      <div class="caneca" aria-hidden="true">
+        <i class="vapor"></i><i class="vapor"></i><i class="vapor"></i>
+        <svg viewBox="0 0 90 84">
+          <defs>
+            <linearGradient id="loica" x1="0" x2="1">
+              <stop offset="0" stop-color="#8E3A1C" /><stop offset=".3" stop-color="#D2683C" />
+              <stop offset=".55" stop-color="#E58A5E" /><stop offset="1" stop-color="#8A3519" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="34" cy="80" rx="34" ry="4" fill="rgba(0,0,0,.45)" />
+          <path d="M62 24 C 84 22, 86 54, 62 58" fill="none" stroke="#A9441F" stroke-width="8" />
+          <path d="M3 9 L65 9 L62 72 Q61 80 50 80 L18 80 Q7 80 6 72 Z" fill="url(#loica)" />
+          <ellipse cx="34" cy="9" rx="31" ry="5.5" fill="#E58A5E" />
+          <ellipse cx="34" cy="10" rx="27.5" ry="4" fill="#2A170E" />
+          <path d="M14 18 L16 66" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
 
       <button class="interruptor" id="interruptor" type="button" aria-pressed="true"
         aria-label={lang === 'pt' ? 'Luz da sala' : 'Room light'} title={lang === 'pt' ? 'Luz da sala' : 'Room light'}

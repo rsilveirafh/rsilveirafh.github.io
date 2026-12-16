@@ -3,7 +3,7 @@
    molduras prata, terminal escuro e monitor sálvia. No celular o terminal vira uma barra embaixo. */
 :root {
   --desk: #0C1211;
-  --mesa: 26px;
+  --mesa: 40px;
   /* faixa de parede que aparece acima dos monitores */
   --topo: clamp(72px, 15vh, 150px);
   --bezel: #B4BBB7;
@@ -68,7 +68,8 @@ img { max-width: 100%; }
     inset 1px 0 0 rgba(255, 255, 255, .25),
     0 2px 3px rgba(0, 0, 0, .35),
     0 18px 30px -12px rgba(0, 0, 0, .65),
-    0 40px 80px -30px rgba(0, 0, 0, .8);
+    0 40px 80px -30px rgba(0, 0, 0, .8),
+    0 0 46px 6px rgba(0, 0, 0, .38);
 }
 /* luz de força no queixo do monitor */
 .bezel::before {
@@ -229,57 +230,77 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 
 
-/* ---------- parede: luminária, quadros, prateleira, relógio, caneca e vaga-lumes ---------- */
-.parede { position: fixed; inset: 0; z-index: 0; pointer-events: none; transform: translate(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -5px)); }
-.parede-in { position: relative; height: 100%; max-width: 1680px; margin: 0 auto; }
+/* ---------- parede: o que fica atrás dos monitores ---------- */
+/* a camada vai dentro de cada monitor, por baixo da moldura (z-index -1); anda para o lado
+   contrário do mouse e fica um pouco desfocada e mais escura, como o fundo de uma foto */
 .vagalumes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; transform: translate(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -3px)); }
+.atras {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  transform: translate(calc(var(--mx, 0) * -11px), calc(var(--my, 0) * -6px));
+  filter: blur(.4px) brightness(calc(.88 - var(--escuro) * .76)) saturate(.9);
+}
+.atras img, .atras svg { display: block; width: 100%; height: auto; }
 
-.luminaria { position: absolute; left: 47%; top: 0; width: 110px; margin-left: -55px; }
-.luminaria .fio { display: block; width: 2px; height: calc(var(--topo) * .2); margin: 0 auto; background: #121614; }
-.cupula { display: block; width: 110px; height: 55px; position: relative; z-index: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
+/* quadros: moldura de madeira, passe-partout e sombra para baixo, da luz que vem do alto */
+.quadro { position: absolute; margin: 0; background: #F2ECDD; border: 6px solid #3B2A1E; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25), 0 14px 22px -6px rgba(0, 0, 0, .7), 0 3px 4px rgba(0, 0, 0, .45); }
+.quadro::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgba(255, 220, 180, .18); border-bottom-color: rgba(0, 0, 0, .3); pointer-events: none; }
+.prancha { padding: 9px; }
+.prancha-a { left: 5%; top: calc(var(--topo) * -1 + 14px); width: 31%; }
+.prancha-b { left: 40%; top: calc(var(--topo) * -1 + 26px); width: 35%; border-color: #2A2220; }
+.mapa-mundi { left: 3%; top: calc(var(--topo) * -1 + 18px); width: min(34%, calc(var(--topo) * 2.6)); padding: 7px; border-color: #4A3424; }
+
+.relogio { position: absolute; left: 82%; top: calc(var(--topo) * -1 + 10px); width: calc(var(--topo) * .9); filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .55)); }
+.relogio .numero { font: 600 9px Georgia, serif; fill: #2B2F2D; }
+.relogio .ponteiro { transform-box: view-box; transform-origin: 50px 50px; }
+
+.luminaria { position: absolute; left: 47%; top: calc(var(--topo) * -1); width: 120px; margin-left: -60px; }
+.luminaria .fio { display: block; width: 2px; height: calc(var(--topo) * .22); margin: 0 auto; background: #121614; }
+.cupula { display: block; width: 120px; height: 60px; position: relative; z-index: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
 .cupula .lampada { fill: #FFEFC8; fill-opacity: calc(.15 + (1 - var(--escuro)) * .85); filter: drop-shadow(0 0 calc((1 - var(--escuro)) * 10px) rgba(255, 196, 110, .95)); }
 .luminaria .cone {
-  position: absolute; left: 50%; top: calc(var(--topo) * .2 + 50px); width: 620px; margin-left: -310px; height: 100vh;
-  clip-path: polygon(46.3% 0, 53.7% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(255, 214, 150, .2), rgba(255, 214, 150, .06) 45%, transparent 80%);
+  position: absolute; left: 50%; top: calc(var(--topo) * .22 + 54px); width: 700px; margin-left: -350px; height: 100vh;
+  clip-path: polygon(46.5% 0, 53.5% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 214, 150, .22), rgba(255, 214, 150, .06) 40%, transparent 75%);
   opacity: calc(1 - var(--escuro));
 }
 
-.quadro { position: absolute; margin: 0; box-shadow: 0 12px 20px -8px rgba(0, 0, 0, .75), 0 2px 3px rgba(0, 0, 0, .4); }
-.quadro svg, .quadro img { display: block; width: 100%; height: auto; }
-.prancha { left: 4%; top: calc(var(--topo) * .12); width: calc(var(--topo) * .54); padding: 5px; background: linear-gradient(135deg, #6A4B36, #3B2A1E); border-radius: 2px; }
-.prancha .t-prancha { font: 600 5px Georgia, serif; letter-spacing: .18em; fill: #6E5E44; }
-.prancha .t-nome { font: italic 600 8.5px Georgia, serif; fill: #2E281D; }
-.prancha .t-familia { font: 4.6px Georgia, serif; fill: #6E5E44; letter-spacing: .04em; }
-.mapa { left: 17%; top: calc(var(--topo) * .16); width: calc(var(--topo) * .84); padding: 8px 8px 5px; background: #F3F0E8; border: 4px solid #1F2526; }
-.mapa figcaption { font: 500 6px var(--mono); color: #6A6F6B; text-align: center; letter-spacing: .08em; margin-top: 3px; }
+/* prateleira comprida: começa atrás do monitor e sai pela direita, até a beira da tela */
+.prateleira { position: absolute; top: 30px; right: -140px; width: 54%; height: 0; }
+.prateleira .tabua {
+  position: absolute; left: 0; right: 0; top: 0; height: 14px; border-radius: 2px;
+  background: linear-gradient(180deg, #8A6649 0, #6E4F37 30%, #503826 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 200, .3), 0 4px 0 #2C1F16, 0 16px 18px -6px rgba(0, 0, 0, .75);
+}
+.mao-francesa { position: absolute; top: 14px; width: 6px; height: 34px; background: linear-gradient(90deg, #2A2A2A, #4A4A4A); box-shadow: 0 6px 8px rgba(0, 0, 0, .5); }
+.mao-francesa::after { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 5px; background: #3A3A3A; }
+.m1 { left: 18%; } .m2 { right: 30%; }
+.objetos { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: flex-end; gap: 22px; padding-right: 32px; z-index: 1; }
+.livros { display: flex; align-items: flex-end; gap: 2px; margin-right: auto; padding-left: 26px; }
+.livros i {
+  display: block; width: var(--w); height: var(--h); border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .32), transparent 26%, rgba(255, 255, 255, .16) 46%, transparent 66%, rgba(0, 0, 0, .34)), var(--c);
+  box-shadow: inset 0 10px 0 -7px rgba(255, 222, 160, .45), inset 0 -12px 0 -9px rgba(255, 222, 160, .35), 4px 0 6px -2px rgba(0, 0, 0, .4);
+}
+.livros .deitado { transform: rotate(-14deg); transform-origin: 0 100%; margin-left: 4px; }
+.pote { width: 62px !important; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
+.jiboia { width: 170px !important; margin-bottom: -293px; flex: none; }
+.jiboia .rama { transform-box: fill-box; transform-origin: 50% 0; animation: balanca 7s ease-in-out infinite alternate; }
+@keyframes balanca { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
 
-.prateleira { position: absolute; right: 9%; top: calc(var(--topo) - 78px); width: 196px; height: 78px; display: flex; align-items: flex-end; gap: 14px; padding: 0 12px 12px; }
-.prateleira .tabua { position: absolute; left: 0; right: 0; bottom: 4px; height: 8px; border-radius: 1px; background: linear-gradient(180deg, #7A5A42, #4E3828); box-shadow: 0 9px 12px -5px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 230, 200, .25); }
-.livros { display: flex; align-items: flex-end; gap: 1.5px; }
-.livros i { display: block; width: var(--w); height: var(--h); border-radius: 2px 2px 1px 1px; background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 28%, rgba(255, 255, 255, .14) 48%, transparent 68%, rgba(0, 0, 0, .32)), var(--c); box-shadow: inset 0 7px 0 -5px rgba(255, 222, 160, .45), inset 0 -8px 0 -6px rgba(255, 222, 160, .35); }
-.livros .deitado { transform: rotate(-16deg); transform-origin: 0 100%; margin-left: 3px; }
-.terrario { width: 50px; }
-.terrario svg { display: block; width: 100%; }
-.folha { transform-box: fill-box; transform-origin: 50% 100%; animation: balanca 5.5s ease-in-out infinite alternate; }
-.folha-b { animation-duration: 6.8s; animation-delay: -2s; }
-.folha-c { animation-duration: 4.6s; animation-delay: -1s; }
-@keyframes balanca { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-
-.relogio { position: absolute; right: 12px; top: calc(var(--topo) * .2); width: 54px; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .55)); }
-.relogio svg { display: block; width: 100%; }
-.relogio .ponteiro { transform-box: view-box; transform-origin: 50px 50px; }
-
-.caneca { position: absolute; right: 24px; bottom: var(--mesa); width: 28px; height: 25px; filter: brightness(calc(1 - var(--escuro) * .85)); }
-.caneca b { position: absolute; inset: 0; border-radius: 2px 2px 6px 6px; background: linear-gradient(90deg, #A9441F, #DE7446 38%, #C4552A 70%, #96391A); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .25); }
-.caneca b::after { content: ""; position: absolute; right: -8px; top: 5px; width: 8px; height: 12px; border: 3px solid #A9441F; border-left: 0; border-radius: 0 7px 7px 0; }
-.caneca .vapor { position: absolute; bottom: 27px; left: 7px; width: 7px; height: 18px; border-left: 2px solid rgba(255, 255, 255, .4); border-radius: 50%; filter: blur(1.2px); opacity: 0; animation: vapor 3.6s ease-in-out infinite; }
-.caneca .vapor:nth-child(2) { left: 13px; animation-delay: -1.2s; }
-.caneca .vapor:nth-child(3) { left: 18px; animation-delay: -2.4s; }
+/* caneca na mesa, na frente de tudo: anda mais com o mouse do que os monitores */
+.caneca {
+  position: absolute; right: calc(max(76px, env(safe-area-inset-right, 0px)) - 58px); bottom: calc(var(--mesa) * .3); z-index: 4; width: 84px;
+  transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px));
+  filter: brightness(calc(1 - var(--escuro) * .8));
+}
+.caneca svg { display: block; width: 100%; }
+.caneca .vapor { position: absolute; bottom: 74px; left: 22px; width: 10px; height: 28px; border-left: 3px solid rgba(255, 255, 255, .35); border-radius: 50%; filter: blur(2px); opacity: 0; animation: vapor 3.8s ease-in-out infinite; }
+.caneca .vapor:nth-child(2) { left: 34px; animation-delay: -1.3s; }
+.caneca .vapor:nth-child(3) { left: 46px; animation-delay: -2.5s; }
 @keyframes vapor {
-  0% { opacity: 0; transform: translateY(4px) scaleY(.6); }
-  35% { opacity: .7; }
-  100% { opacity: 0; transform: translateY(-20px) scaleY(1.25) skewX(12deg); }
+  0% { opacity: 0; transform: translateY(6px) scaleY(.6); }
+  35% { opacity: .75; }
+  100% { opacity: 0; transform: translateY(-30px) scaleY(1.3) skewX(14deg); }
 }
 
 /* ---------- sala: luz, mesa e interruptor ---------- */
@@ -295,7 +316,7 @@ html.piscando { animation: lampada 1s linear; }
 .sala-escuro { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: #030505; opacity: calc(var(--escuro) * .9); }
 .mesa {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--mesa); z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, #5B4535 0, #3E2E22 3px, #2C2018 55%, #1E1611);
+  background: linear-gradient(180deg, #6A5040 0, #4E3A2B 4px, #3B2C21 60%, #33261C 72%, #22180F 73%, #1A120C);
   box-shadow: 0 -1px 0 rgba(255, 220, 180, .18), 0 -18px 30px -10px rgba(0, 0, 0, .55);
 }
 /* no escuro, a moldura e o pé somem e só a tela fica acesa, iluminando a sala */
@@ -343,7 +364,7 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
   .desk { display: block; height: auto; min-height: 100%; padding: 0; }
   .monitor--doc .bezel { background: none; padding: 0; border-radius: 0; box-shadow: none; }
   .stand { display: none; }
-  .interruptor, .sala-escuro, .mesa, .parede, .vagalumes, .caneca, .bezel::before, .bezel::after, .screen::before { display: none; }
+  .interruptor, .sala-escuro, .mesa, .atras, .vagalumes, .caneca, .bezel::before, .bezel::after, .screen::before { display: none; }
   .desk { transform: none; z-index: auto; }
   .monitor { z-index: auto; }
   .screen { border-radius: 0; height: auto; overflow: visible; }

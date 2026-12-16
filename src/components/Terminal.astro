@@ -4,6 +4,7 @@
 import { ARQUIVOS, ROTAS } from '../i18n';
 import { CV_PDF, EMAIL, LINKS } from '../data/perfil';
 import { projetosDe } from '../lib/projetos';
+import Parede from './Parede.astro';
 
 const resumo = async (lang: 'pt' | 'en') =>
   (await projetosDe(lang)).map((p) => ({
@@ -21,6 +22,7 @@ const dados = {
 ---
 
 <section class="monitor monitor--term" id="terminal" aria-label="Terminal" transition:persist="terminal">
+  <Parede lado="esq" />
   <div class="bezel">
     <div class="screen term">
       <div class="term-title">
