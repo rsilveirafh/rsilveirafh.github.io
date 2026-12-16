@@ -328,7 +328,7 @@ html.apagado .luminaria .cone b { animation-play-state: paused; }
 
 /* caneca na mesa, na frente de tudo: anda mais com o mouse do que os monitores */
 .caneca {
-  position: absolute; right: 4px; bottom: calc(var(--mesa) * .25); z-index: 2; width: 108px;
+  position: absolute; right: 4px; bottom: calc(var(--mesa) * .25); z-index: 6; width: 108px;  /* na frente dos monitores */
   transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px));
   filter: brightness(calc(1 - var(--escuro) * .8));
 }
