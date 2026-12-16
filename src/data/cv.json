@@ -301,6 +301,16 @@
  "projetos": [
   {
    "nome": {
+    "pt": "Desmatamento na Amazônia Legal",
+    "en": "Deforestation in the Legal Amazon"
+   },
+   "curto": true,
+   "link": "rsilveirafh.github.io/desmatamento",
+   "pt": "Análise e painel público dos 772 municípios da Amazônia Legal (2008–2026), todo em R, com dados do PRODES, MapBiomas, DATASUS e IBGE: perfis de município por agrupamento, previsão dos 10% que mais desmatam no ano seguinte (random forest com validação espacial, AUC de 0,981 contra 0,978 de uma regra simples) e estudo de evento com pareamento, que mostra que a queda de 37% atribuída à lista de municípios prioritários do MMA some quando a comparação é com municípios de mesma trajetória. Painel em Shiny com gráficos em d3.",
+   "en": "Analysis and public dashboard of the 772 municipalities of the Brazilian Legal Amazon (2008–2026), all in R, with PRODES, MapBiomas, DATASUS and IBGE data: municipality profiles by clustering, prediction of the top 10% deforesters for the following year (random forest with spatial validation, AUC 0.981 against 0.978 for a simple rule) and a matched event study showing that the 37% drop attributed to the federal priority list vanishes against municipalities with the same trajectory. Shiny dashboard with d3 charts."
+  },
+  {
+   "nome": {
     "pt": "tetrapoDNA e traqueophyDNA",
     "en": "tetrapoDNA and traqueophyDNA"
    },

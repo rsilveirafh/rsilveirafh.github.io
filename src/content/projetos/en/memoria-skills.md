@@ -7,12 +7,12 @@ stack: ["Claude Code plugin", "Markdown", "Git"]
 links:
   - { rotulo: "GitHub", url: "https://github.com/rsilveirafh/memoria-skills" }
 numeros:
-  - { valor: "4", rotulo: "commands" }
+  - { valor: "6", rotulo: "commands" }
   - { valor: "May 2026", rotulo: "in daily use since" }
 ordem: 10
 destaque: false
 ---
 
-The agent proposes, I review, a separate command applies. There are four commands, and one of them exists only to say no.
+The agent proposes, I review, a separate command applies and commits. There are six commands: the morning brief (email, calendar and the day's tasks), consolidating the journal, reading external sources, a weekly review of the agent's memories, saving, and one that exists only to say no.
 
 Running daily on my own vault since May 2026.
