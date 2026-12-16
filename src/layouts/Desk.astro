@@ -114,14 +114,14 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
 
       <Vagalumes />
 
-      {/* bilhete de escritório acima do interruptor: convida a apagar a luz; depois da primeira vez, agradece */}
+      {/* bilhete de escritório à direita do interruptor: convida a apagar a luz; depois da primeira vez, agradece */}
       <div class="bilhete" aria-hidden="true">
         <i class="fita"></i>
         {lang === 'pt'
           ? <p>Favor<br />apagar<br />a luz<br />ao sair</p>
           : <p>Please<br />turn off<br />the light<br />on exit</p>}
         <em>{lang === 'pt' ? 'obrigado :)' : 'thanks :)'}</em>
-        <b>↓</b>
+        <b></b>
       </div>
 
       <button class="interruptor" id="interruptor" type="button" aria-pressed="true"
