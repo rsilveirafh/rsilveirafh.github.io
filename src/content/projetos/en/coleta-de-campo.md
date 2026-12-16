@@ -7,7 +7,7 @@ stack: ["PostgreSQL", "PostGIS", "Supabase (RLS)", "offline-first"]
 numeros:
   - { valor: "offline", rotulo: "works without signal and syncs later" }
 ordem: 22
-destaque: true
+destaque: false
 ---
 
 I built the data core of the suite: PostgreSQL with PostGIS for coordinates, Supabase with row-level security (RLS) and offline-first sync, because there is rarely any signal in the field.

@@ -7,7 +7,7 @@ stack: ["PostgreSQL", "PostGIS", "Supabase (RLS)", "offline-first"]
 numeros:
   - { valor: "offline", rotulo: "funciona sem sinal e sincroniza depois" }
 ordem: 22
-destaque: true
+destaque: false
 ---
 
 Construí a camada de dados da suíte: PostgreSQL com PostGIS para as coordenadas, Supabase com regras de acesso linha a linha (RLS) e sincronização offline-first, porque no campo quase nunca há sinal.
