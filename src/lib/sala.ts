@@ -75,15 +75,16 @@ function iniciarCanvas(canvas: HTMLCanvasElement) {
 
     ctx.clearRect(0, 0, L, A);
 
-    // o canvas fica na frente da sala inteira, menos das telas: recorta o retângulo de cada uma
+    // o canvas fica na frente da sala inteira, menos dos monitores: recorta cada um
     // (o canvas anda -4 e -3 px com o mouse, então a conta desconta esse deslocamento)
     const ox = atualX * -4, oy = atualY * -3;
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, L, A);
-    for (const tela of document.querySelectorAll<HTMLElement>('.screen')) {  // de novo a cada quadro: a tela da direita é trocada na navegação
-      const r = tela.getBoundingClientRect();
-      ctx.roundRect(r.left - ox, r.top - oy, r.width, r.height, 6);
+    // monitor inteiro (moldura e pé); busca de novo a cada quadro, porque o da direita é trocado na navegação
+    for (const parte of document.querySelectorAll<HTMLElement>('.monitor .bezel, .monitor .stand')) {
+      const r = parte.getBoundingClientRect();
+      ctx.roundRect(r.left - ox, r.top - oy, r.width, r.height, parte.classList.contains('bezel') ? 16 : 4);
     }
     ctx.clip('evenodd');
 
