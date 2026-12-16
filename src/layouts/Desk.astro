@@ -45,9 +45,23 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <script is:inline>
+      // A sala começa no escuro e acende 2 s depois (só na primeira página da visita, em tela
+      // larga e sem "reduzir movimento"). Roda antes de pintar, para não piscar a sala acesa.
+      (function () {
+        var d = document.documentElement;
+        if (window.__sala) { d.classList.toggle('apagado', !window.__sala.luz); return; }
+        var vista = false;
+        try { vista = sessionStorage.getItem('sala-vista') === '1'; } catch (e) {}
+        var animar = !vista && matchMedia('(min-width: 821px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.__sala = { luz: !animar, telas: !animar, intro: animar };
+        if (animar) d.classList.add('apagado', 'desligado');
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>
+    <div class="sala-escuro" aria-hidden="true" transition:persist="sala-escuro"></div>
     <div class="desk">
       <Terminal />
 
@@ -76,6 +90,59 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
         </div>
         <div class="stand" aria-hidden="true"><i></i><b></b></div>
       </section>
+
+      <button class="interruptor" id="interruptor" type="button" aria-pressed="true"
+        aria-label={lang === 'pt' ? 'Luz da sala' : 'Room light'} title={lang === 'pt' ? 'Luz da sala' : 'Room light'}
+        transition:persist="interruptor">
+        <span class="tecla" aria-hidden="true"></span>
+      </button>
     </div>
+    <div class="mesa" aria-hidden="true"></div>
+
+    <script>
+      // Interruptor da sala: liga e desliga a luz; no começo da visita, acende sozinho e liga as telas.
+      type Sala = { luz: boolean; telas: boolean; intro: boolean };
+      const w = window as unknown as { __sala?: Sala };
+      const sala: Sala = w.__sala ?? (w.__sala = { luz: true, telas: true, intro: false });
+      const raiz = document.documentElement;
+
+      function aplicar() {
+        raiz.classList.toggle('apagado', !sala.luz);
+        raiz.classList.toggle('desligado', !sala.telas);
+        document.getElementById('interruptor')?.setAttribute('aria-pressed', String(sala.luz));
+      }
+
+      function acender() {
+        sala.luz = true;
+        // a lâmpada incandescente pisca antes de firmar
+        raiz.classList.remove('piscando');
+        void raiz.offsetWidth;
+        raiz.classList.add('piscando');
+        setTimeout(() => raiz.classList.remove('piscando'), 1000);
+        aplicar();
+      }
+
+      if (sala.intro) {
+        sala.intro = false;
+        setTimeout(() => {
+          acender();
+          setTimeout(() => {
+            sala.telas = true;
+            raiz.classList.add('ligando');
+            setTimeout(() => raiz.classList.remove('ligando'), 1000);
+            aplicar();
+            try { sessionStorage.setItem('sala-vista', '1'); } catch (e) {}
+          }, 700);
+        }, 2000);
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element).closest?.('#interruptor')) return;
+        if (sala.luz) { sala.luz = false; aplicar(); } else acender();
+      });
+      // a navegação do Astro troca os atributos do <html>: devolve o estado da sala
+      document.addEventListener('astro:after-swap', aplicar);
+      aplicar();
+    </script>
   </body>
 </html>
