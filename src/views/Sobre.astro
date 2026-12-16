@@ -13,10 +13,6 @@ const destaques = (await projetosDe(lang)).filter((p) => p.data.destaque);
 <p class="role">{t.papel}</p>
 {t.lede.map((p, i) => <p class={i === 0 ? 'lede' : ''}>{p}</p>)}
 <a class="btn" href={ROTAS[lang].contato} data-view="contato">{t.botao} <small>cat {ARQUIVOS[lang].contato}</small></a>
-<h2 class="sec">{t.numerosTitulo}</h2>
-<div class="facts facts--home wide">
-  {t.numeros.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}
-</div>
 <h2 class="sec">{t.comoTitulo}</h2>
 <dl class="how">
   {t.como.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}
@@ -32,4 +28,13 @@ const destaques = (await projetosDe(lang)).filter((p) => p.data.destaque);
     </a>
   ))}
 </div>
-<p class="fora">{t.fora[0]} <a href={t.fora[2]} target="_blank" rel="noopener"><em>{t.fora[1]}</em></a>.</p>
+<h2 class="sec">{t.numerosTitulo}</h2>
+<div class="facts facts--home wide">
+  {t.numeros.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}
+</div>
+<h2 class="sec">{t.foraTitulo}</h2>
+<a class="fora" href={t.fora[2]} target="_blank" rel="noopener">
+  <span class="fora-obra">{t.fora[1]}</span>
+  <span class="fora-txt">{t.fora[0]}</span>
+  <span class="file">instagram.com/dunacurta</span>
+</a>
