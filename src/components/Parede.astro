@@ -39,7 +39,7 @@ function rama(x0: number, y0: number, comprimento: number, deriva: number) {
     const fim = i / pontos.length;
     folhas += folha(x, y, lado * sorteia(35, 70), 1.05 - fim * .45);
   });
-  return `<g class="rama" style="animation-delay:${sorteia(-6, 0).toFixed(1)}s">${caule}${folhas}</g>`;
+  return `<g>${caule}${folhas}</g>`;
 }
 
 // livros da minha estante, com a lombada como ela é (cor, título e autor)
@@ -59,23 +59,27 @@ const LIVROS = [
   { t: 'The Venomous Reptiles of the Western Hemisphere', a: 'Campbell and Lamar, vol. II', h: 146, w: 40, fundo: '#1E3E57', tinta: '#E9EEF2', serif: true },
 ];
 
-let jiboia = '';
+// poeira no cone da luminária: grãos parados no lugar, que só sobem e descem um pouco
+const poeira = Array.from({ length: 16 }, () => {
+  const v = sorteia(.08, .7);  // altura no cone (0 = lâmpada)
+  return `left: ${(50 + sorteia(-1, 1) * (4 + v * 40)).toFixed(1)}%; top: ${(v * 100).toFixed(1)}%; animation-duration: ${sorteia(6, 12).toFixed(1)}s; animation-delay: ${sorteia(-12, 0).toFixed(1)}s`;
+});
+
+let vaso = '', ramas = '', copa = '';
 if (lado === 'dir') {
   // copa: folhas saindo do vaso para cima e para os lados
-  let copa = '';
   for (let i = 0; i < 13; i++) {
     const giro = sorteia(115, 245);
     const r = sorteia(4, 26);
     const a = ((giro - 90) * Math.PI) / 180;
     copa += folha(100 + Math.cos(a) * r * .9, 112 + Math.sin(a) * r * .6 - 6, giro, sorteia(.95, 1.35));
   }
-  const vaso = `<path d="M70 112 L130 112 L124 150 Q123 156 117 156 L83 156 Q77 156 76 150 Z" fill="#B5643B"/>
+  vaso = `<path d="M70 112 L130 112 L124 150 Q123 156 117 156 L83 156 Q77 156 76 150 Z" fill="#B5643B"/>
     <path d="M84 116 L88 154" stroke="rgba(255,255,255,.18)" stroke-width="5"/>
     <path d="M66 104 L134 104 L134 116 L66 116 Z" fill="#C8744A"/>
     <path d="M66 104 L134 104 L134 107 L66 107 Z" fill="#E09A70"/>`;
   // ramas por cima da borda do vaso, descendo por fora dele e da prateleira
-  const ramas = [rama(66, 108, 240, -.5), rama(74, 106, 330, .3), rama(127, 106, 300, .9), rama(135, 108, 210, .6)].join('');
-  jiboia = vaso + ramas + copa;
+  ramas = [rama(66, 108, 240, -.5), rama(74, 106, 330, .3), rama(127, 106, 300, .9), rama(135, 108, 210, .6)].join('');
 }
 ---
 
@@ -125,7 +129,7 @@ if (lado === 'dir') {
         <path d="M6 52 L114 52 L112 56 L8 56 Z" fill="#0F201C" />
         <ellipse class="lampada" cx="60" cy="56" rx="18" ry="6" />
       </svg>
-      <i class="cone"></i>
+      <i class="cone">{poeira.map((p) => <b style={p}></b>)}</i>
     </div>
 
     <div class="prateleira">
@@ -140,7 +144,12 @@ if (lado === 'dir') {
             </span>
           ))}
         </div>
-        <svg class="jiboia" viewBox="0 0 200 460" set:html={jiboia} />
+        {/* três camadas: vaso, ramas e copa; só as ramas balançam, numa camada própria que não redesenha a parede */}
+        <div class="jiboia">
+          <svg viewBox="0 0 200 460" set:html={vaso} />
+          <svg class="ramas" viewBox="0 0 200 460" set:html={ramas} />
+          <svg viewBox="0 0 200 460" set:html={copa} />
+        </div>
       </div>
       <i class="tabua"></i>
       <i class="mao-francesa m1"></i><i class="mao-francesa m2"></i>

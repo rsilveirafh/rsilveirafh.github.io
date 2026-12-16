@@ -10,6 +10,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import Terminal from '../components/Terminal.astro';
 import Parede from '../components/Parede.astro';
+import Vagalumes from '../components/Vagalumes.astro';
 import { ARQUIVOS, ROTAS, SECOES, UI, urlDe, type Lang, type Secao } from '../i18n';
 
 interface Props {
@@ -63,7 +64,6 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
   </head>
   <body>
     <div class="sala-escuro" aria-hidden="true" transition:persist="sala-escuro"></div>
-    <canvas class="vagalumes" aria-hidden="true" transition:persist="vagalumes"></canvas>
     <div class="desk">
       <Terminal />
 
@@ -111,6 +111,8 @@ const alternativo = new URL(urlDe(view, outro), Astro.site);
           <path d="M14 18 L16 66" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-linecap="round" />
         </svg>
       </div>
+
+      <Vagalumes />
 
       <button class="interruptor" id="interruptor" type="button" aria-pressed="true"
         aria-label={lang === 'pt' ? 'Luz da sala' : 'Room light'} title={lang === 'pt' ? 'Luz da sala' : 'Room light'}

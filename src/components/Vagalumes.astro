@@ -1,0 +1,46 @@
+---
+// Vaga-lumes da sala escura. Cada um é um pontinho com duas animações de CSS: o voo (transform)
+// e a piscada (opacity). Sem canvas: o navegador só redesenha o pedacinho em volta de cada um,
+// o que pesa pouco mesmo sem aceleração gráfica. Com a luz acesa, ficam escondidos e parados.
+
+// sorteio fixo, para sair igual em todo build
+let semente = 11;
+const sorteia = (a: number, b: number) => {
+  semente = (semente * 16807) % 2147483647;
+  return a + ((semente - 1) / 2147483646) * (b - a);
+};
+
+// onde dá para vê-los: a faixa de parede acima dos monitores, o vão entre eles, a lateral direita e a mesa
+const ZONAS = [
+  { peso: .55, x: [2, 97], y: [2, 15] },
+  { peso: .15, x: [93, 99], y: [15, 90] },
+  { peso: .15, x: [27, 33], y: [15, 85] },
+  { peso: .15, x: [3, 96], y: [90, 98] },
+];
+function lugar() {
+  let r = sorteia(0, 1);
+  const z = ZONAS.find((q) => (r -= q.peso) < 0) ?? ZONAS[0];
+  return { x: sorteia(z.x[0], z.x[1]), y: sorteia(z.y[0], z.y[1]) };
+}
+
+// quatro pontos de passagem por vaga-lume, perto uns dos outros (voo curto e lento)
+const vagalumes = Array.from({ length: 40 }, () => {
+  const { x, y } = lugar();
+  const p = (i: number) => ({ x: (x + sorteia(-6, 6)).toFixed(1), y: (y + sorteia(-5, 5)).toFixed(1), i });
+  const pontos = [0, 1, 2, 3].map(p);
+  return {
+    estilo: [
+      ...pontos.map((q) => `--x${q.i}: ${q.x}vw; --y${q.i}: ${q.y}vh`),
+      `--voo: ${sorteia(28, 52).toFixed(1)}s`,
+      `--atraso-voo: ${sorteia(-50, 0).toFixed(1)}s`,
+      `--pisca: ${sorteia(3, 6).toFixed(1)}s`,
+      `--atraso-pisca: ${sorteia(-7, 0).toFixed(1)}s`,
+      `--tamanho: ${sorteia(24, 36).toFixed(0)}px`,
+    ].join('; '),
+  };
+});
+---
+
+<div class="vagalumes" aria-hidden="true">
+  {vagalumes.map((v) => <i style={v.estilo}></i>)}
+</div>

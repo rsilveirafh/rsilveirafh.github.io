@@ -58,7 +58,10 @@ img { max-width: 100%; }
   transform: translate(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px));
   will-change: transform;  /* camada própria: mexer com o mouse não redesenha a página */
 }
-.monitor { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; z-index: 2; }
+/* o monitor não forma camada própria: assim a parede (z-index -1) fica atrás de tudo da mesa,
+   os vaga-lumes (3) passam na frente dela e a moldura e o pé (4) ficam na frente deles */
+.monitor { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; }
+.monitor .bezel, .monitor .stand { z-index: 4; }
 .bezel {
   flex: 1; min-height: 0; position: relative; border-radius: 16px; padding: 12px 12px 24px;
   /* alumínio: mais claro no alto, onde bate a luz */
@@ -234,7 +237,25 @@ a { color: var(--accent); text-underline-offset: 3px; }
 /* ---------- parede: o que fica atrás dos monitores ---------- */
 /* a camada vai dentro de cada monitor, por baixo da moldura (z-index -1); anda para o lado
    contrário do mouse e fica um pouco mais escura que os monitores */
-.vagalumes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; transform: translate(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -3px)); will-change: transform; }
+.vagalumes { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.vagalumes i {
+  position: absolute; left: 0; top: 0; width: var(--tamanho); height: var(--tamanho); margin: calc(var(--tamanho) / -2);
+  animation: voo var(--voo) ease-in-out var(--atraso-voo) infinite alternate;
+}
+.vagalumes i::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .08;
+  background: radial-gradient(closest-side, rgba(236, 255, 160, .95), rgba(190, 240, 90, .4) 35%, rgba(160, 220, 60, 0));
+  animation: pisca var(--pisca) linear var(--atraso-pisca) infinite;
+}
+@keyframes voo {
+  0% { transform: translate(var(--x0), var(--y0)); } 33% { transform: translate(var(--x1), var(--y1)); }
+  66% { transform: translate(var(--x2), var(--y2)); } 100% { transform: translate(var(--x3), var(--y3)); }
+}
+/* sobe rápido, segura um instante e apaga devagar; o resto do tempo, quase some */
+@keyframes pisca { 0% { opacity: .08; } 5% { opacity: 1; } 8% { opacity: 1; } 24% { opacity: .08; } 100% { opacity: .08; } }
+/* com a luz acesa, os vaga-lumes nem aparecem: escondidos e parados, não gastam nada */
+html:not(.apagado) .vagalumes { visibility: hidden; }
+html:not(.apagado) .vagalumes i, html:not(.apagado) .vagalumes i::after { animation-play-state: paused; }
 .atras {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   transform: translate(calc(var(--mx, 0) * -11px), calc(var(--my, 0) * -6px)); will-change: transform;
@@ -256,10 +277,17 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .relogio { position: absolute; left: calc((9% - var(--vao) - 25% * .75 / 1.7) / 2 - var(--topo) * .45); top: calc(var(--topo) * -1 + 10px); width: calc(var(--topo) * .9); filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .55)); }
 .relogio .numero { font: 600 9px Georgia, serif; fill: #2B2F2D; }
 .relogio .ponteiro { transform-box: view-box; transform-origin: 50px 50px; }
+.relogio { will-change: transform; }  /* camada própria: o ponteiro anda a cada segundo sem redesenhar a parede */
 
 .luminaria { position: absolute; left: 40%; top: calc(var(--topo) * -1); width: 120px; margin-left: -60px; }
 .luminaria .fio { display: block; width: 2px; height: calc(var(--topo) * .22); margin: 0 auto; background: #121614; }
 .cupula { display: block; width: 120px; height: 60px; position: relative; z-index: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
+.luminaria .cone b {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%; background: rgba(255, 228, 185, .75);
+  animation: poeira 9s ease-in-out infinite alternate;
+}
+@keyframes poeira { from { transform: translate(-6px, 8px); opacity: .15; } to { transform: translate(6px, -10px); opacity: .8; } }
+html.apagado .luminaria .cone b { animation-play-state: paused; }
 .cupula .lampada { fill: #FFEFC8; fill-opacity: calc(.15 + (1 - var(--escuro)) * .85); filter: drop-shadow(0 0 calc((1 - var(--escuro)) * 10px) rgba(255, 196, 110, .95)); }
 .luminaria .cone {
   position: absolute; left: 50%; top: calc(var(--topo) * .22 + 54px); width: 700px; margin-left: -350px; height: 100vh;
@@ -293,18 +321,19 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .livro small { font-size: 8px; opacity: .8; }
 .livro small.topo { text-transform: uppercase; letter-spacing: .08em; }
 .livro .marca { display: block; width: 100%; height: 6px; flex: none; }
-.jiboia { width: 170px !important; margin-bottom: -258px; flex: none; }
-.jiboia .rama { transform-box: fill-box; transform-origin: 50% 0; animation: balanca 7s ease-in-out infinite alternate; }
-@keyframes balanca { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.jiboia { position: relative; width: 170px; height: 391px; margin-bottom: -258px; flex: none; }
+.jiboia svg { position: absolute; inset: 0; }
+.jiboia .ramas { transform-origin: 50% 27%; animation: balanca 7s ease-in-out infinite alternate; will-change: transform; }
+@keyframes balanca { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
 
 /* caneca na mesa, na frente de tudo: anda mais com o mouse do que os monitores */
 .caneca {
-  position: absolute; right: 4px; bottom: calc(var(--mesa) * .25); z-index: 4; width: 108px;
+  position: absolute; right: 4px; bottom: calc(var(--mesa) * .25); z-index: 2; width: 108px;
   transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px));
   filter: brightness(calc(1 - var(--escuro) * .8));
 }
 .caneca svg { display: block; width: 100%; }
-.caneca .vapor { position: absolute; bottom: 96px; left: 28px; width: 12px; height: 34px; border-left: 3px solid rgba(255, 255, 255, .35); border-radius: 50%; filter: blur(2px); opacity: 0; animation: vapor 3.8s ease-in-out infinite; }
+.caneca .vapor { position: absolute; bottom: 96px; left: 28px; width: 6px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .32), transparent); opacity: 0; animation: vapor 3.8s ease-in-out infinite; }
 .caneca .vapor:nth-child(2) { left: 44px; animation-delay: -1.3s; }
 .caneca .vapor:nth-child(3) { left: 60px; animation-delay: -2.5s; }
 @keyframes vapor {
@@ -344,7 +373,7 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
 
 /* interruptor na parede, à direita: placa de tomada com tecla e luz de localização */
 .interruptor {
-  position: absolute; right: 18px; top: 46%; z-index: 3; width: 44px; height: 72px; padding: 0; cursor: pointer;
+  position: absolute; right: 18px; top: 46%; z-index: 5; width: 44px; height: 72px; padding: 0; cursor: pointer;
   border: 0; border-radius: 9px;
   background: linear-gradient(180deg, #F3EFE6, #DCD5C6);
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .35), 0 8px 16px -6px rgba(0, 0, 0, .6);
