@@ -9,7 +9,7 @@ const t = SOBRE[lang];
 const destaques = (await projetosDe(lang)).filter((p) => p.data.destaque);
 ---
 <Caminho lang={lang} arquivo={ARQUIVOS[lang].sobre} />
-<h1 class="name">Ricardo Rodrigues da Silveira Filho</h1>
+<h1 class="name">Ricardo Silveira-Filho</h1>
 <p class="role">{t.papel}</p>
 {t.lede.map((p, i) => <p class={i === 0 ? 'lede' : ''}>{p}</p>)}
 <a class="btn" href={ROTAS[lang].contato} data-view="contato">{t.botao} <small>cat {ARQUIVOS[lang].contato}</small></a>
