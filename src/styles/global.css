@@ -247,7 +247,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .prancha { padding: 9px; }
 .prancha-a { left: -7%; top: calc(var(--topo) * -1 + 12px); width: 38%; }
 .prancha-b { left: 37%; top: calc(var(--topo) * -1 + 22px); width: 38%; border-color: #2A2220; }
-.mapa-mundi { left: 3%; top: calc(var(--topo) * -1 + 18px); width: min(34%, calc(var(--topo) * 2.6)); padding: 7px; border-color: #4A3424; }
+/* o quadro que meu pai pintou: sem passe-partout, na moldura marrom como o original */
+.pintura { left: 9%; top: calc(var(--topo) * -1 + 12px); width: calc(var(--topo) * 1.12); padding: 0; border-width: 9px; border-color: #4E3A30; }
 
 .relogio { position: absolute; left: 82%; top: calc(var(--topo) * -1 + 10px); width: calc(var(--topo) * .9); filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .55)); }
 .relogio .numero { font: 600 9px Georgia, serif; fill: #2B2F2D; }
