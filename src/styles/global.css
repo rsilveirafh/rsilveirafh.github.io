@@ -53,11 +53,11 @@ img { max-width: 100%; }
   padding-block: var(--topo) var(--mesa);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   /* margem direita larga: cabem o interruptor e, à direita dele, o bilhete */
-  padding-right: max(140px, env(safe-area-inset-right, 0px));
+  --margem-dir: 140px;
+  padding-right: max(var(--margem-dir), env(safe-area-inset-right, 0px));
   position: relative; z-index: 3;
-  /* parallax: os monitores andam um pouco com o mouse, a parede anda para o outro lado */
-  transform: translate(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px));
-  will-change: transform;  /* camada própria: mexer com o mouse não redesenha a página */
+  /* parallax: os monitores e a mesa ficam parados; o que está atrás anda no mesmo sentido do mouse,
+     como quando a gente mexe a cabeça: rosto para a esquerda, aparece mais do que está atrás do lado esquerdo */
 }
 /* o monitor não forma camada própria: assim a parede (z-index -1) fica atrás de tudo da mesa,
    os vaga-lumes (3) passam na frente dela e a moldura e o pé (4) ficam na frente deles */
@@ -249,7 +249,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 /* ---------- parede: o que fica atrás dos monitores ---------- */
 /* a camada vai dentro de cada monitor, por baixo da moldura (z-index -1); anda para o lado
    contrário do mouse e fica um pouco mais escura que os monitores */
-.vagalumes { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.vagalumes { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; transform: translate(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 2px)); will-change: transform; }
 .vagalumes i {
   position: absolute; left: 0; top: 0; width: var(--tamanho); height: var(--tamanho); margin: calc(var(--tamanho) / -2);
   animation: voo var(--voo) ease-in-out var(--atraso-voo) infinite alternate;
@@ -270,7 +270,7 @@ html:not(.apagado) .vagalumes { visibility: hidden; }
 html:not(.apagado) .vagalumes i, html:not(.apagado) .vagalumes i::after { animation-play-state: paused; }
 .atras {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  transform: translate(calc(var(--mx, 0) * -11px), calc(var(--my, 0) * -6px)); will-change: transform;
+  transform: translate(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 5px)); will-change: transform;
   filter: brightness(calc(.88 - var(--escuro) * .76)) saturate(.9);
 }
 .atras img, .atras svg { display: block; width: 100%; height: auto; }
@@ -341,8 +341,8 @@ html.apagado .luminaria .cone b { animation-play-state: paused; }
 
 /* caneca na mesa, na frente de tudo: anda mais com o mouse do que os monitores */
 .caneca {
-  position: absolute; right: 4px; bottom: calc(var(--mesa) * .25); z-index: 6; width: 108px;  /* na frente dos monitores */
-  transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px));
+  /* um pouco na frente do canto do monitor da direita (passa 36px da beira dele) */
+  position: absolute; right: calc(var(--margem-dir) - 72px); bottom: calc(var(--mesa) * .25); z-index: 6; width: 108px;
   filter: brightness(calc(1 - var(--escuro) * .8));
 }
 .caneca svg { display: block; width: 100%; }
@@ -429,7 +429,7 @@ html.luz-testada .bilhete em { display: block; }
 .bilhete b::before { content: "←"; }
 /* em telas mais estreitas não sobra margem ao lado do interruptor: o bilhete vai para baixo dele */
 @media (max-width: 1400px) {
-  .desk { padding-right: max(76px, env(safe-area-inset-right, 0px)); }
+  .desk { --margem-dir: 76px; }
   .interruptor { right: 18px; }
   .bilhete { right: 9px; top: calc(var(--topo) + 362px); }
   .bilhete b::before { content: "↑"; }
