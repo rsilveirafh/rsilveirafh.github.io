@@ -75,6 +75,18 @@ function iniciarCanvas(canvas: HTMLCanvasElement) {
 
     ctx.clearRect(0, 0, L, A);
 
+    // o canvas fica na frente da sala inteira, menos das telas: recorta o retângulo de cada uma
+    // (o canvas anda -4 e -3 px com o mouse, então a conta desconta esse deslocamento)
+    const ox = atualX * -4, oy = atualY * -3;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, L, A);
+    for (const tela of document.querySelectorAll<HTMLElement>('.screen')) {  // de novo a cada quadro: a tela da direita é trocada na navegação
+      const r = tela.getBoundingClientRect();
+      ctx.roundRect(r.left - ox, r.top - oy, r.width, r.height, 6);
+    }
+    ctx.clip('evenodd');
+
     // poeira: só aparece com a lâmpada acesa
     const luz = 1 - escuro;
     if (luz > .02 && cone.altura > 0) {
@@ -108,6 +120,7 @@ function iniciarCanvas(canvas: HTMLCanvasElement) {
       ctx.fillStyle = grad;
       ctx.beginPath(); ctx.arc(v.x, v.y, raio, 0, Math.PI * 2); ctx.fill();
     }
+    ctx.restore();
 
     requestAnimationFrame(quadro);
   }

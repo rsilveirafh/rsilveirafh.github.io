@@ -83,6 +83,11 @@ if (lado === 'dir') {
   <div class="atras atras--esq" aria-hidden="true">
     <figure class="quadro prancha prancha-a"><img src="/sala/prancha-a.jpg" alt="" width="346" height="598" decoding="async" /></figure>
     <figure class="quadro prancha prancha-b"><img src="/sala/prancha-b.jpg" alt="" width="730" height="909" decoding="async" /></figure>
+  </div>
+)}
+
+{lado === 'dir' && (
+  <div class="atras atras--dir" aria-hidden="true">
     <div class="relogio">
       <svg viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="48" fill="#26292A" />
@@ -103,11 +108,6 @@ if (lado === 'dir') {
         <path d="M14 34 A 38 38 0 0 1 40 12" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none" stroke-linecap="round" />
       </svg>
     </div>
-  </div>
-)}
-
-{lado === 'dir' && (
-  <div class="atras atras--dir" aria-hidden="true">
     <figure class="quadro pintura"><img src="/sala/quadro-pai.jpg" alt="" width="638" height="766" decoding="async" /></figure>
 
     <div class="luminaria">
