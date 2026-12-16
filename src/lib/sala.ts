@@ -36,16 +36,28 @@ const sorteia = (a: number, b: number) => a + Math.random() * (b - a);
 
 function iniciarCanvas(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;
-  let L = 0, A = 0, dpr = 1;
+  // meia resolução: brilho difuso não precisa de mais, e o canvas cobre a tela inteira
+  let L = 0, A = 0;
   let cone = { x: 0, y: 0, topo: 0, base: 0, altura: 0 };
 
   function medir() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
     L = innerWidth; A = innerHeight;
-    canvas.width = L * dpr; canvas.height = A * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.width = Math.ceil(L / 2); canvas.height = Math.ceil(A / 2);
+    ctx.setTransform(.5, 0, 0, .5, 0, 0);
     const c = document.querySelector('.luminaria .cone')?.getBoundingClientRect();
     if (c) cone = { x: c.left + c.width / 2, y: c.top, topo: 46, base: c.width, altura: c.height };
+  }
+
+  // o brilho do vaga-lume é desenhado uma vez só e depois carimbado com transparência
+  const brilhoPronto = document.createElement('canvas');
+  brilhoPronto.width = brilhoPronto.height = 64;
+  {
+    const b = brilhoPronto.getContext('2d')!;
+    const g = b.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(226, 255, 140, .9)');
+    g.addColorStop(.35, 'rgba(190, 240, 90, .35)');
+    g.addColorStop(1, 'rgba(160, 220, 60, 0)');
+    b.fillStyle = g; b.fillRect(0, 0, 64, 64);
   }
 
   const vagalumes: Vagalume[] = Array.from({ length: 64 }, () => ({
@@ -60,46 +72,59 @@ function iniciarCanvas(canvas: HTMLCanvasElement) {
   // o piscar do vaga-lume: sobe rápido, segura um instante e apaga devagar
   const brilho = (t: number) => (t < 0 ? 0 : t < 250 ? t / 250 : t < 350 ? 1 : t < 1300 ? 1 - (t - 350) / 950 : 0);
 
+  // monitores (moldura e pé), recortados do canvas; medidos de tempos em tempos, não a cada quadro
+  let recortes: { x: number; y: number; w: number; h: number; r: number }[] = [];
+  let contaQuadros = 0;
+  function medirMonitores() {
+    const ox = atualX * -4, oy = atualY * -3;  // o canvas também anda com o mouse
+    recortes = Array.from(document.querySelectorAll<HTMLElement>('.monitor .bezel, .monitor .stand'), (el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - ox, y: r.top - oy, w: r.width, h: r.height, r: el.classList.contains('bezel') ? 16 : 4 };
+    });
+  }
+
+  let escuro = raiz.classList.contains('apagado') ? 1 : 0;
   let antes = performance.now();
+  let ultimo = 0;
   let rodando = true;
   function quadro(agora: number) {
     if (document.hidden) { rodando = false; return; }
-    const dt = Math.min((agora - antes) / 1000, .05);
+    requestAnimationFrame(quadro);
+    if (agora - ultimo < 33) return;  // 30 quadros por segundo bastam
+    ultimo = agora;
+    const dt = Math.min((agora - antes) / 1000, .08);
     antes = agora;
-    const escuro = parseFloat(getComputedStyle(raiz).getPropertyValue('--escuro')) || 0;
 
-    atualX += (alvoX - atualX) * .06;
-    atualY += (alvoY - atualY) * .06;
-    raiz.style.setProperty('--mx', atualX.toFixed(4));
-    raiz.style.setProperty('--my', atualY.toFixed(4));
+    // escuro: só lê o CSS durante a piscada; fora dela, segue a classe
+    if (raiz.classList.contains('piscando')) escuro = parseFloat(getComputedStyle(raiz).getPropertyValue('--escuro')) || 0;
+    else escuro += ((raiz.classList.contains('apagado') ? 1 : 0) - escuro) * Math.min(1, dt * 12);
+
+    // parallax: só mexe no CSS enquanto o mouse anda; parado, a página não é redesenhada
+    const dx = alvoX - atualX, dy = alvoY - atualY;
+    if (Math.abs(dx) > .0005 || Math.abs(dy) > .0005) {
+      atualX += dx * .12; atualY += dy * .12;
+      raiz.style.setProperty('--mx', atualX.toFixed(3));
+      raiz.style.setProperty('--my', atualY.toFixed(3));
+    }
+    if (contaQuadros++ % 15 === 0) medirMonitores();
 
     ctx.clearRect(0, 0, L, A);
-
-    // o canvas fica na frente da sala inteira, menos dos monitores: recorta cada um
-    // (o canvas anda -4 e -3 px com o mouse, então a conta desconta esse deslocamento)
-    const ox = atualX * -4, oy = atualY * -3;
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, L, A);
-    // monitor inteiro (moldura e pé); busca de novo a cada quadro, porque o da direita é trocado na navegação
-    for (const parte of document.querySelectorAll<HTMLElement>('.monitor .bezel, .monitor .stand')) {
-      const r = parte.getBoundingClientRect();
-      ctx.roundRect(r.left - ox, r.top - oy, r.width, r.height, parte.classList.contains('bezel') ? 16 : 4);
-    }
+    for (const m of recortes) ctx.roundRect(m.x, m.y, m.w, m.h, m.r);
     ctx.clip('evenodd');
 
     // poeira: só aparece com a lâmpada acesa
     const luz = 1 - escuro;
     if (luz > .02 && cone.altura > 0) {
+      ctx.fillStyle = 'rgb(255, 226, 180)';
       for (const g of graos) {
         g.u += g.du * dt * 10; g.v += g.dv * dt * 10; g.fase += dt;
         if (g.v < .04 || g.v > 1 || Math.abs(g.u) > 1) { g.u = sorteia(-.9, .9); g.v = sorteia(.3, 1); }
         const meia = (cone.topo + (cone.base - cone.topo) * g.v) / 2;
-        const x = cone.x + g.u * meia;
-        const y = cone.y + g.v * cone.altura;
-        const a = luz * (.25 + .35 * (0.5 + 0.5 * Math.sin(g.fase * 1.7))) * (1 - Math.abs(g.u)) * (1 - g.v * .6);
-        ctx.fillStyle = `rgba(255, 226, 180, ${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(x, y, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = luz * (.25 + .35 * (0.5 + 0.5 * Math.sin(g.fase * 1.7))) * (1 - Math.abs(g.u)) * (1 - g.v * .6);
+        ctx.fillRect(cone.x + g.u * meia - 1, cone.y + g.v * cone.altura - 1, 2, 2);
       }
     }
 
@@ -113,21 +138,17 @@ function iniciarCanvas(canvas: HTMLCanvasElement) {
       if (v.y < -20) v.y = A + 20; if (v.y > A + 20) v.y = -20;
       if (agora >= v.proximo) { v.inicio = agora; v.proximo = agora + sorteia(1800, 6000); }
       const b = Math.max(brilho(agora - v.inicio), .1) * forca;
+      if (b < .03) continue;  // com a luz acesa, o vaga-lume em repouso nem aparece
       const raio = 3 + b * 16;
-      const grad = ctx.createRadialGradient(v.x, v.y, 0, v.x, v.y, raio);
-      grad.addColorStop(0, `rgba(226, 255, 140, ${(.9 * b).toFixed(3)})`);
-      grad.addColorStop(.35, `rgba(190, 240, 90, ${(.35 * b).toFixed(3)})`);
-      grad.addColorStop(1, 'rgba(160, 220, 60, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(v.x, v.y, raio, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = b;
+      ctx.drawImage(brilhoPronto, v.x - raio, v.y - raio, raio * 2, raio * 2);
     }
     ctx.restore();
-
-    requestAnimationFrame(quadro);
   }
 
   medir();
   addEventListener('resize', medir);
+  document.addEventListener('astro:after-swap', medirMonitores);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && !rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); }
   });

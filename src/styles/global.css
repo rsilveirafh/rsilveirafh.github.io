@@ -56,6 +56,7 @@ img { max-width: 100%; }
   position: relative; z-index: 3;
   /* parallax: os monitores andam um pouco com o mouse, a parede anda para o outro lado */
   transform: translate(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px));
+  will-change: transform;  /* camada própria: mexer com o mouse não redesenha a página */
 }
 .monitor { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; z-index: 2; }
 .bezel {
@@ -232,12 +233,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- parede: o que fica atrás dos monitores ---------- */
 /* a camada vai dentro de cada monitor, por baixo da moldura (z-index -1); anda para o lado
-   contrário do mouse e fica um pouco desfocada e mais escura, como o fundo de uma foto */
-.vagalumes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; transform: translate(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -3px)); }
+   contrário do mouse e fica um pouco mais escura que os monitores */
+.vagalumes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; transform: translate(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -3px)); will-change: transform; }
 .atras {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  transform: translate(calc(var(--mx, 0) * -11px), calc(var(--my, 0) * -6px));
-  filter: blur(.4px) brightness(calc(.88 - var(--escuro) * .76)) saturate(.9);
+  transform: translate(calc(var(--mx, 0) * -11px), calc(var(--my, 0) * -6px)); will-change: transform;
+  filter: brightness(calc(.88 - var(--escuro) * .76)) saturate(.9);
 }
 .atras img, .atras svg { display: block; width: 100%; height: auto; }
 
