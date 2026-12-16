@@ -292,7 +292,7 @@ html:not(.apagado) .vagalumes i, html:not(.apagado) .vagalumes i::after { animat
    balança devagar no gancho e passa um pouco por trás do monitor */
 .vaso-trevo {
   /* a cuia fica no meio da margem; os trevos derramam para fora da tela e por trás do monitor */
-  position: absolute; left: calc(var(--margem-esq) * -1 - 22px); top: 214px; width: 160px;
+  position: absolute; left: calc(var(--margem-esq) * -1 - 10px); top: 214px; width: 160px;
   transform-origin: 50% 2.5%; animation: pendulo 6s ease-in-out infinite alternate; will-change: transform;
   filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .5));
 }

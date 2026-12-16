@@ -69,15 +69,16 @@ const poeira = Array.from({ length: 16 }, () => {
   return `left: ${(50 + sorteia(-1, 1) * (4 + v * 40)).toFixed(1)}%; top: ${(v * 100).toFixed(1)}%; animation-duration: ${sorteia(6, 12).toFixed(1)}s; animation-delay: ${sorteia(-12, 0).toFixed(1)}s`;
 });
 
-// trevo de quatro folhas: quatro folíolos em coração em volta do centro, cada um com a marca clara em "V"
-function trevo(x: number, y: number, giro: number, escala: number) {
-  const cor = ['#3B8436', '#4C9A43', '#5AA94F'][Math.floor(sorteia(0, 3))];
+// trevo de quatro folhas: quatro folíolos em leque (estreitos no centro, borda de fora larga e arredondada,
+// com um chanfro raso). achata < 1 é o trevo visto meio de lado, como na foto da janela
+function trevo(x: number, y: number, giro: number, escala: number, achata = 1) {
+  const cor = ['#3B8436', '#4C9A43', '#5AA94F', '#46913F'][Math.floor(sorteia(0, 4))];
   const foliolo = (g: number) => `<g transform="rotate(${g})">
-      <path d="M0 0 C -6 -4 -9 -10 -5 -13 C -3 -14.5 -1 -13.5 0 -11 C 1 -13.5 3 -14.5 5 -13 C 9 -10 6 -4 0 0 Z" fill="${cor}" stroke="#1F4A1C" stroke-width=".7"/>
-      <path d="M-3 -8.5 Q0 -5.5 3 -8.5" fill="none" stroke="#C8E6B4" stroke-width=".9" opacity=".6"/>
+      <path d="M0 0 L -6.5 -10.5 Q -9 -14.5 -4.5 -15 Q -1.5 -15.2 0 -13 Q 1.5 -15.2 4.5 -15 Q 9 -14.5 6.5 -10.5 Z" fill="${cor}" stroke="#1F4A1C" stroke-width=".6" stroke-linejoin="round"/>
+      <path d="M0 -2 L0 -12" stroke="#2E6A2A" stroke-width=".5" opacity=".6"/>
     </g>`;
-  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${giro.toFixed(0)}) scale(${escala.toFixed(2)})">
-    ${[0, 90, 180, 270].map(foliolo).join('')}<circle r="1.3" fill="#2F6A2B"/>
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${sorteia(-30, 30).toFixed(0)}) scale(${escala.toFixed(2)} ${(escala * achata).toFixed(2)}) rotate(${giro.toFixed(0)})">
+    ${[0, 90, 180, 270].map(foliolo).join('')}<circle r="1.2" fill="#2F6A2B"/>
   </g>`;
 }
 
@@ -85,17 +86,34 @@ function trevo(x: number, y: number, giro: number, escala: number) {
 // um pecíolo fino e comprido que sai da terra com o trevo aberto na ponta, cada um no seu lugar.
 // Os de trás sobem em leque; os da frente passam por cima da borda e caem para os lados
 function peciolo(x0: number, cx: number, cy: number, x: number, y: number) {
-  return `<path d="M${x0} 113 Q ${cx} ${cy} ${x} ${y}" fill="none" stroke="#6E9F55" stroke-width="1.1" stroke-linecap="round"/>`;
+  return `<path d="M${x0.toFixed(1)} 113 Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#6E9F55" stroke-width="1" stroke-linecap="round"/>`;
 }
-const EM_PE: [number, number, number][] = [[100, 28, 98], [72, 44, 90], [129, 42, 108], [48, 66, 80], [152, 64, 118], [87, 72, 94], [115, 70, 104]];
-const CAINDO: [number, number, number][] = [[20, 104, 62], [181, 100, 138], [30, 140, 66], [171, 138, 134], [47, 172, 72], [154, 170, 128]];
+// sorteia as pontas sem deixar dois trevos colados (podem se sobrepor só um pouco, como na planta)
+const pontas: [number, number, number][] = [];
+function cabe(x: number, y: number, r: number) {
+  return pontas.every(([a, b, q]) => Math.hypot(a - x, b - y) > (r + q) * .78);
+}
 let trevosAtras = '', trevosFrente = '';
-for (const [x, y, x0] of EM_PE) {
-  trevosAtras += peciolo(x0, x0 + (x - x0) * .25, (113 + y) / 2, x, y) + trevo(x, y, sorteia(0, 90), sorteia(.9, 1.05));
+// em pé: um leque cheio acima da terra, de alturas variadas e torto para a esquerda, onde os caules
+// crescem mais compridos; os mais baixos são os mais novos e menores
+for (let tenta = 0, n = 0; n < 21 && tenta < 400; tenta++) {
+  const ang = sorteia(-1.35, .8), alto = sorteia(18, 70) + Math.max(0, -ang) * 30;
+  const x = 100 + Math.sin(ang) * alto * 1.05, y = 108 - Math.cos(ang) * alto;
+  const esc = alto < 35 ? sorteia(.55, .72) : sorteia(.78, 1.05), r = 14 * esc;
+  if (!cabe(x, y, r)) continue;
+  pontas.push([x, y, r]); n++;
+  const x0 = 100 + (x - 100) * sorteia(.15, .45);
+  trevosAtras += peciolo(x0, x0 + (x - x0) * sorteia(.1, .5) + sorteia(-8, 8), (113 + y) / 2, x, y)
+    + trevo(x, y, sorteia(0, 90), esc, sorteia(.55, 1));
 }
-for (const [x, y, x0] of CAINDO) {
-  const lado = x < 100 ? -1 : 1;
-  trevosFrente += peciolo(x0, 100 + lado * sorteia(62, 70), sorteia(70, 84), x, y) + trevo(x, y, sorteia(0, 90), sorteia(.9, 1.05));
+// derramando: a maior parte cai pela esquerda, comprida; pela direita caem poucos e curtos
+for (let tenta = 0, n = 0; n < 9 && tenta < 400; tenta++) {
+  const lado = n % 3 === 2 ? 1 : -1;
+  const x = 100 + lado * sorteia(62, 92), y = lado < 0 ? sorteia(100, 214) : sorteia(96, 146), esc = sorteia(.72, 1), r = 14 * esc;
+  if (!cabe(x, y, r)) continue;
+  pontas.push([x, y, r]); n++;
+  trevosFrente += peciolo(100 + lado * sorteia(20, 50), 100 + lado * sorteia(60, 70), sorteia(66, 84), x, y)
+    + trevo(x, y, sorteia(0, 90), esc, sorteia(.6, 1));
 }
 
 
