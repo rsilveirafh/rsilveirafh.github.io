@@ -51,10 +51,10 @@ img { max-width: 100%; }
   height: 100%; max-width: 1680px; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.7fr); --vao: clamp(16px, 2.4vw, 40px); gap: var(--vao);
   padding-block: var(--topo) var(--mesa);
-  --margem-esq: 116px;  /* margem esquerda com espaço para o vasinho de trevos */
+  --margem-esq: 84px;  /* margem esquerda com espaço para a cuia de trevos */
   padding-left: max(var(--margem-esq), env(safe-area-inset-left, 0px));
   /* margem direita larga: cabem o interruptor e, à direita dele, o bilhete */
-  --margem-dir: 140px;
+  --margem-dir: 76px;
   padding-right: max(var(--margem-dir), env(safe-area-inset-right, 0px));
   position: relative; z-index: 3;
   /* parallax: os monitores e a mesa ficam parados; o que está atrás anda no mesmo sentido do mouse,
@@ -292,7 +292,7 @@ html:not(.apagado) .vagalumes i, html:not(.apagado) .vagalumes i::after { animat
    balança devagar no gancho e passa um pouco por trás do monitor */
 .vaso-trevo {
   /* a cuia fica no meio da margem; os trevos derramam para fora da tela e por trás do monitor */
-  position: absolute; left: calc(var(--margem-esq) * -1 - 10px); top: 214px; width: 160px;
+  position: absolute; left: calc(var(--margem-esq) * -1 - 23px); top: 228px; width: 140px;
   transform-origin: 50% 2.5%; animation: pendulo 6s ease-in-out infinite alternate; will-change: transform;
   filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .5));
 }
@@ -398,7 +398,7 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
 .interruptor {
   /* preso à prateleira, não à altura da tela: o ramo mais comprido da jiboia termina logo acima
      (tábua a 30px do topo do monitor + ramo de ~232px + folga de 16px) */
-  position: absolute; right: 78px; top: calc(var(--topo) + 278px); z-index: 5; width: 44px; height: 72px; padding: 0; cursor: pointer;
+  position: absolute; right: 18px; top: calc(var(--topo) + 278px); z-index: 5; width: 44px; height: 72px; padding: 0; cursor: pointer;
   border: 0; border-radius: 9px;
   background: linear-gradient(180deg, #F3EFE6, #DCD5C6);
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .35), 0 8px 16px -6px rgba(0, 0, 0, .6);
@@ -423,7 +423,7 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
 }
 /* bilhete amarelo colado com fita acima do interruptor, escrito com caneta de ponta grossa */
 .bilhete {
-  position: absolute; right: 4px; top: calc(var(--topo) + 272px); z-index: 5; width: 62px; padding: 9px 6px 7px;
+  position: absolute; right: 9px; top: calc(var(--topo) + 362px); z-index: 5; width: 62px; padding: 9px 6px 7px;
   background: linear-gradient(170deg, #FFF3A6, #F6E27A 70%, #EBD264);
   box-shadow: 0 1px 1px rgba(0, 0, 0, .25), 0 10px 14px -8px rgba(0, 0, 0, .6), inset 0 -10px 12px -10px rgba(120, 90, 0, .25);
   transform: rotate(3deg); text-align: center; color: #1F3A8A;
@@ -436,14 +436,11 @@ html.ligando .screen { animation: ligar-tela .9s ease-out; }
 /* o agradecimento só aparece depois que a pessoa apagou a luz alguma vez */
 html.luz-testada .bilhete em { display: block; }
 .bilhete b { display: block; font: 700 12px/1 var(--display); margin-top: 2px; }
-.bilhete b::before { content: "←"; }
-/* em telas mais estreitas não sobra margem ao lado do interruptor: o bilhete vai para baixo dele */
+.bilhete b::before { content: "↑"; }
+/* em telas mais estreitas não sobra margem para a cuia de trevos */
 @media (max-width: 1400px) {
-  .desk { --margem-dir: 76px; --margem-esq: 16px; }
+  .desk { --margem-esq: 16px; }
   .vaso-trevo { display: none; }
-  .interruptor { right: 18px; }
-  .bilhete { right: 9px; top: calc(var(--topo) + 362px); }
-  .bilhete b::before { content: "↑"; }
 }
 .interruptor:focus-visible { outline: 2px solid #FFB566; outline-offset: 3px; }
 
