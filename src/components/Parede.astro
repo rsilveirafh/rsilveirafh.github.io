@@ -42,6 +42,23 @@ function rama(x0: number, y0: number, comprimento: number, deriva: number) {
   return `<g class="rama" style="animation-delay:${sorteia(-6, 0).toFixed(1)}s">${caule}${folhas}</g>`;
 }
 
+// livros da minha estante, com a lombada como ela é (cor, título e autor)
+const LIVROS = [
+  { t: 'Drácula', a: 'Bram Stoker', h: 120, w: 30, fundo: '#1F3A30', tinta: '#D8C79A', serif: true },
+  { t: 'O Silmarillion', a: 'J.R.R. Tolkien', h: 126, w: 32, fundo: '#173B42', tinta: '#E8E2CF', serif: true },
+  { t: 'Os Filhos de Húrin', a: 'Tolkien', h: 122, w: 27, fundo: '#2C3A33', tinta: '#E9E1C8', serif: true },
+  { t: 'O Guia do Mochileiro das Galáxias', a: 'Douglas Adams', h: 112, w: 24, fundo: '#22284A', tinta: '#F0E9D8' },
+  { t: 'O Povo Brasileiro', a: 'Darcy Ribeiro', h: 117, w: 26, fundo: '#EEEAE0', tinta: '#2A2A2A' },
+  { t: 'Assim Falou Zaratustra', a: 'Nietzsche', h: 115, w: 25, fundo: '#151515', tinta: '#F2F2F2', marca: '#C0392B' },
+  { t: 'Deus não é Grande', a: 'Christopher Hitchens', h: 120, w: 27, fundo: '#D9D4C7', tinta: '#2B2B2B' },
+  { t: 'The Selfish Gene', a: 'Richard Dawkins', h: 114, w: 26, fundo: '#2F7F86', tinta: '#F4F1E6' },
+  { t: 'Homo Deus', a: 'Yuval Noah Harari', h: 125, w: 30, fundo: '#1B1E1F', tinta: '#F2F2F2' },
+  { t: 'A Origem das Espécies', a: 'Charles Darwin', h: 120, w: 29, fundo: '#E9EEEC', tinta: '#2F3B3A' },
+  { t: 'Serpentes da Paraíba', a: 'Diversidade e Conservação', h: 134, w: 30, fundo: '#2A2D2E', tinta: '#EDEDED' },
+  { t: 'The Venomous Reptiles of the Western Hemisphere', a: 'Campbell and Lamar, vol. I', h: 146, w: 40, fundo: '#1E3E57', tinta: '#E9EEF2', serif: true },
+  { t: 'The Venomous Reptiles of the Western Hemisphere', a: 'Campbell and Lamar, vol. II', h: 146, w: 40, fundo: '#1E3E57', tinta: '#E9EEF2', serif: true },
+];
+
 let jiboia = '';
 if (lado === 'dir') {
   // copa: folhas saindo do vaso para cima e para os lados
@@ -114,22 +131,14 @@ if (lado === 'dir') {
     <div class="prateleira">
       <div class="objetos">
         <div class="livros">
-          <i style="--h: 84px; --w: 15px; --c: #7E3328"></i>
-          <i style="--h: 96px; --w: 22px; --c: #2E4A5B"></i>
-          <i style="--h: 78px; --w: 13px; --c: #B98C3E"></i>
-          <i style="--h: 90px; --w: 18px; --c: #3B5C38"></i>
-          <i style="--h: 86px; --w: 20px; --c: #5E4570"></i>
-          <i style="--h: 80px; --w: 12px; --c: #A9572B"></i>
-          <i style="--h: 94px; --w: 24px; --c: #1F3A3A"></i>
-          <i style="--h: 88px; --w: 16px; --c: #8C2F3F"></i>
-          <i style="--h: 76px; --w: 14px; --c: #C8B48A"></i>
-          <i style="--h: 92px; --w: 19px; --c: #3D4A6B"></i>
-          <i style="--h: 84px; --w: 17px; --c: #6B5A2E"></i>
-          <i style="--h: 98px; --w: 21px; --c: #2B2B2B"></i>
-          <i style="--h: 82px; --w: 15px; --c: #9A6B3A"></i>
-          <i style="--h: 90px; --w: 18px; --c: #4F6E5A"></i>
-          <i style="--h: 86px; --w: 13px; --c: #7A3F5C"></i>
-          <i style="--h: 94px; --w: 20px; --c: #33515E"></i>
+          {LIVROS.map((l) => (
+            <span class:list={['livro', { serif: l.serif }]} style={`--h: ${l.h}px; --w: ${l.w}px; --c: ${l.fundo}; --tinta: ${l.tinta}`}>
+              {l.topo && <small class="topo">{l.topo}</small>}
+              {l.marca && <i class="marca" style={`background: ${l.marca}`}></i>}
+              <b>{l.t}</b>
+              <small>{l.a}</small>
+            </span>
+          ))}
         </div>
         <svg class="jiboia" viewBox="0 0 200 460" set:html={jiboia} />
       </div>
