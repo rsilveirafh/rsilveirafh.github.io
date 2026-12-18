@@ -106,7 +106,7 @@ export function iniciarTerminal(navegar: Navegar) {
         nota());
     } else if (v === 'pesquisa') {
       print(pt ? 'Mestrado e doutorado em Zoologia (UFPB) · 2 pós-doutorados' : 'MSc and PhD in Zoology (UFPB) · 2 postdocs',
-        pt ? '15 artigos revisados por pares + 1 aceito · 2 cartas na <span class="hi">Science</span>' : '15 peer-reviewed papers + 1 accepted · 2 letters in <span class="hi">Science</span>', nota());
+        pt ? '16 artigos revisados por pares · 2 cartas na <span class="hi">Science</span>' : '16 peer-reviewed papers · 2 letters in <span class="hi">Science</span>', nota());
     } else if (v === 'cv') {
       const pdf = dados.cvPdf[st.lang];
       print(`2024–2026  Seteg · ${pt ? 'Inovação, PO e Tech Lead' : 'Innovation, PO and Tech Lead'}`,

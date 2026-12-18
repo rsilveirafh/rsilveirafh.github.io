@@ -229,8 +229,8 @@
     },
     {
      "curto": true,
-     "pt": "**15 artigos revisados por pares e 1 aceito (2026)**, incluindo duas cartas na *Science* (2023 e 2024).",
-     "en": "**15 peer-reviewed papers and 1 accepted (2026)**, including two letters in *Science* (2023 and 2024)."
+     "pt": "**16 artigos revisados por pares**, incluindo duas cartas na *Science* (2023 e 2024).",
+     "en": "**16 peer-reviewed papers**, including two letters in *Science* (2023 and 2024)."
     }
    ]
   },
@@ -542,11 +542,8 @@
    "ano": 2026,
    "titulo": "Genomics in the Neotropics: advances, biases, and future directions for evolutionary research in Tetrapoda",
    "revista": "Genetics and Molecular Biology",
-   "detalhes": null,
-   "status": {
-    "pt": "aceito",
-    "en": "accepted"
-   }
+   "detalhes": "49(suppl 2): e20250276",
+   "doi": "10.1590/1678-4685-GMB-2025-0276"
   },
   {
    "autores": "Roque, F.O.; Ndiribe, C.; Overbeck, G.E.; et al. (incl. Silveira-Filho, R.R.)",
